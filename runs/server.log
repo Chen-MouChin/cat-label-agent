@@ -1,5 +1,6 @@
-[22:01:13] "GET /api/health HTTP/1.1" 200 -
-[22:01:14] "GET / HTTP/1.1" 200 -
-[22:01:14] "GET /claims.json HTTP/1.1" 200 -
-[22:01:14] "GET /api/health HTTP/1.1" 200 -
-[22:01:14] "GET /favicon.ico HTTP/1.1" 404 -
+[22:02:47] "GET /api/health HTTP/1.1" 200 -
+[22:02:47] "POST /api/ask HTTP/1.1" 403 -
+[22:02:47] "GET / HTTP/1.1" 403 -
+[22:02:47] "GET / HTTP/1.1" 200 -
+[22:02:48] "POST /api/ask HTTP/1.1" 403 -
+[22:02:48] "POST /api/ask HTTP/1.1" 500 -

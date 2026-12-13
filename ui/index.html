@@ -112,6 +112,7 @@ footer{margin-top:24px;color:var(--muted);font-size:13px}
 
 <script>
 const $ = (s) => document.querySelector(s);
+const TOKEN = document.querySelector('meta[name="demo-token"]')?.content || "";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const NAMES = { protein: "粗蛋白 %", fat: "粗脂肪 %", fiber: "粗纖維 %", moisture: "水分 %", ash: "灰分 %", calcium: "鈣 %", phosphorus: "磷 %", kcal_per_100g: "熱量 大卡/100g" };
 let CLAIMS = { claims: {}, sources: {} }, LIVE = false, REPLAY = null;
@@ -196,7 +197,7 @@ $("#readBtn").addEventListener("click", async () => {
   $("#readBtn").disabled = true;
   $("#readInfo").textContent = "讀取中（視覺 LLM＋OCR）…";
   try {
-    const r = await fetch("/api/read", { method: "POST", body: await f.arrayBuffer() }).then((x) => x.json());
+    const r = await fetch("/api/read", { method: "POST", headers: { "X-Demo-Token": TOKEN }, body: await f.arrayBuffer() }).then((x) => x.json());
     if (r.error) throw new Error(r.error);
     renderRead(r, true);
   } catch (err) { $("#readInfo").textContent = "失敗：" + err.message; }
@@ -210,7 +211,7 @@ $("#askBtn").addEventListener("click", async () => {
   $("#askInfo").textContent = "Agent 思考中（選工具 → 計算 → 檢索 → 引用核對）…";
   $("#answer").innerHTML = "";
   try {
-    const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+    const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json", "X-Demo-Token": TOKEN },
       body: JSON.stringify({ question: q, label: labelNow(), cat: catNow() }) }).then((x) => x.json());
     if (r.error) throw new Error(r.error);
     renderAnswer(r);

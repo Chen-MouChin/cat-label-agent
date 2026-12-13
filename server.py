@@ -20,6 +20,10 @@ sys.path.insert(0, str(ROOT))
 from agent import agent, llm, read  # noqa: E402
 
 DEMO = ROOT / "runs" / "demo"
+TOKEN = __import__("secrets").token_urlsafe(24)   # 每次啟動不同；嵌進網頁，API 要帶 X-Demo-Token（外部網站拿不到，也送不出這個標頭）
+MAX_BODY = 12 * 1024 * 1024
+PORT = int(os.environ.get("PORT", "8790"))
+HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 STATIC = {"/": ("ui/index.html", "text/html; charset=utf-8"), "/claims.json": ("data/claims.json", "application/json"),
           "/replays.json": ("site/replays.json", "application/json")}
 
@@ -44,14 +48,27 @@ class H(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path == "/api/health":
             return self._send(200, {"ok": True, "models": {"vision": llm.VISION_MODEL, "agent": llm.AGENT_MODEL, "judge": llm.JUDGE_MODEL}})
+        if self.headers.get("Host") not in HOSTS:       # 擋 DNS rebinding
+            return self._send(403, {"error": "forbidden host"})
         if path in STATIC:
             f, ctype = STATIC[path]
             p = ROOT / f
-            return self._send(200, p.read_bytes(), ctype) if p.exists() else self._send(404, {"error": "not found"})
+            if not p.exists():
+                return self._send(404, {"error": "not found"})
+            data = p.read_bytes()
+            if path == "/":
+                data = data.replace(b"</head>", f'<meta name="demo-token" content="{TOKEN}"></head>'.encode(), 1)
+            return self._send(200, data, ctype)
         self._send(404, {"error": "not found"})
 
     def do_POST(self):
+        origin = self.headers.get("Origin")
+        if (self.headers.get("Host") not in HOSTS or self.headers.get("X-Demo-Token") != TOKEN
+                or (origin and origin.split("//", 1)[-1] not in HOSTS)):
+            return self._send(403, {"error": "forbidden"})
         n = int(self.headers.get("Content-Length") or 0)
+        if n > MAX_BODY:
+            return self._send(413, {"error": "太大了（上限 12 MB）"})
         body = self.rfile.read(n)
         t0 = time.time()
         llm.CALLS.clear()
@@ -81,7 +98,5 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    import os
-    port = int(os.environ.get("PORT", "8790"))
-    print(f"http://127.0.0.1:{port}")
-    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
+    print(f"http://127.0.0.1:{PORT}")
+    ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()
