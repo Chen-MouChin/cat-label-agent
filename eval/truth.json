@@ -1,0 +1,117 @@
+{
+ "_說明": "8 款市售貓食標籤的人工核對值（標準答案）。品牌與照片只存在本機 eval/private/，不公開；null＝包裝沒寫。",
+ "items": {
+  "A": {
+   "form": "wet",
+   "purpose": "complementary",
+   "truth": {
+    "protein": 16.5,
+    "fat": 0.2,
+    "fiber": 1.0,
+    "moisture": 84.0,
+    "ash": 3.0,
+    "calcium": null,
+    "phosphorus": 0.06,
+    "kcal_per_100g": 66.0
+   }
+  },
+  "B": {
+   "form": "freeze_dried",
+   "purpose": "complementary",
+   "truth": {
+    "protein": 54.5,
+    "fat": 5.0,
+    "fiber": null,
+    "moisture": 6.4,
+    "ash": 4.1,
+    "calcium": 0.32,
+    "phosphorus": 0.27,
+    "kcal_per_100g": 320.0
+   }
+  },
+  "C": {
+   "form": "dry",
+   "purpose": "unknown",
+   "truth": {
+    "protein": 28.0,
+    "fat": 10.0,
+    "fiber": null,
+    "moisture": 10.0,
+    "ash": 8.0,
+    "calcium": 1.0,
+    "phosphorus": 0.6,
+    "kcal_per_100g": null
+   }
+  },
+  "D": {
+   "form": "dry",
+   "purpose": "unknown",
+   "truth": {
+    "protein": 32.0,
+    "fat": 13.0,
+    "fiber": 4.0,
+    "moisture": 10.0,
+    "ash": 9.0,
+    "calcium": 1.2,
+    "phosphorus": 0.8,
+    "kcal_per_100g": 370.0
+   }
+  },
+  "E": {
+   "form": "wet",
+   "purpose": "complete",
+   "truth": {
+    "protein": 7.0,
+    "fat": 1.0,
+    "fiber": 0.5,
+    "moisture": 88.0,
+    "ash": null,
+    "calcium": null,
+    "phosphorus": null,
+    "kcal_per_100g": null
+   }
+  },
+  "F": {
+   "form": "wet",
+   "purpose": "complete",
+   "truth": {
+    "protein": 7.0,
+    "fat": 1.0,
+    "fiber": 0.5,
+    "moisture": 88.0,
+    "ash": null,
+    "calcium": null,
+    "phosphorus": null,
+    "kcal_per_100g": null
+   }
+  },
+  "G": {
+   "form": "wet",
+   "purpose": "complete",
+   "truth": {
+    "protein": 8.0,
+    "fat": 1.0,
+    "fiber": 0.5,
+    "moisture": 87.0,
+    "ash": null,
+    "calcium": null,
+    "phosphorus": null,
+    "kcal_per_100g": null
+   }
+  },
+  "H": {
+   "form": "wet",
+   "purpose": "complete",
+   "truth": {
+    "protein": 8.0,
+    "fat": 1.0,
+    "fiber": 0.5,
+    "moisture": 87.0,
+    "ash": null,
+    "calcium": null,
+    "phosphorus": null,
+    "kcal_per_100g": null
+   }
+  }
+ }
+}

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>貓糧標籤助理：拍標籤、算清楚、附出處</title>
+<meta name="description" content="拍下貓食標籤，視覺 LLM 與 OCR 交叉讀數字，Tool Use Agent 換算，回答附指引出處與頁碼，並由引用核對擋下沒有出處的說法。">
+<style>
+:root{--bg:#f9f6f0;--card:#fff;--text:#1d1d1f;--muted:#636368;--primary:#3b6a50;--deep:#2a4c39;--pale:#e7efe9;--gold:#b8860b;--goldpale:#f6ecd2;--border:#e8e4db;--strong:#d4cfc3;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;line-height:1.6}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+a{color:var(--deep)}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:6px}
+header h1{font-size:clamp(24px,4vw,36px);margin:4px 0}
+header p{margin:0 0 6px;color:var(--muted)}
+.mode{display:inline-block;font-size:13px;border-radius:999px;padding:2px 10px;border:1px solid var(--primary);color:var(--deep);background:var(--pale);margin-right:6px}
+.mode.replay{border-color:var(--gold);background:var(--goldpale);color:#6b4e00}
+.grid{display:grid;gap:16px;grid-template-columns:1fr;margin-top:14px}
+@media (min-width:980px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.card h2{font-size:18px;margin:0 0 10px}
+.step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pale);color:var(--deep);font-weight:700;margin-right:6px;font-size:14px}
+button,select,input,textarea{font:inherit}
+button{min-height:42px;border:1px solid var(--primary);background:var(--primary);color:#fff;border-radius:999px;padding:6px 16px;cursor:pointer}
+button.ghost{background:var(--card);color:var(--deep)}
+button:disabled{opacity:.5;cursor:wait}
+input[type=number],select,textarea{border:1px solid var(--strong);border-radius:10px;padding:6px 8px;background:#fff;min-height:40px}
+textarea{width:100%;min-height:64px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.form label{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.preview{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--border);margin-top:10px;display:none}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{border-bottom:1px solid var(--border);padding:6px 6px;text-align:left;vertical-align:middle}
+th{color:var(--muted);font-weight:600}
+td input{width:5.6em;min-height:34px}
+.badge{display:inline-block;font-size:12px;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.b-ok{background:var(--pale);color:var(--deep)}
+.b-warn{background:var(--goldpale);color:#6b4e00}
+.b-none{background:#f1efe9;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:10px 0 0}
+.checks li{border-radius:10px;padding:6px 10px;margin:6px 0;font-size:14px}
+.l-ok{background:var(--pale)}.l-warn{background:var(--goldpale)}.l-stop{background:#f3e4d7;border-left:4px solid var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--card);color:var(--deep);border:1px solid var(--primary);min-height:34px;font-size:14px;padding:4px 12px}
+.answer{background:var(--pale);border-radius:12px;padding:12px 14px;margin-top:10px}
+.answer ul{margin:4px 0;padding-left:1.2em}
+.cite{border:0;background:var(--card);color:var(--deep);font-size:12px;font-family:ui-monospace,Consolas,monospace;border-radius:6px;padding:0 6px;min-height:22px;text-decoration:underline dotted;margin:0 2px}
+details{margin-top:10px;border-top:1px solid var(--border);padding-top:8px}
+summary{cursor:pointer;color:var(--deep);font-weight:600;min-height:32px}
+pre{background:#f4f2ec;border-radius:10px;padding:10px;overflow:auto;font-size:12.5px;max-height:320px;white-space:pre-wrap}
+.tool{border-left:4px solid var(--primary);padding:4px 10px;margin:8px 0}
+.tool b{color:var(--deep)}
+.sent{font-size:14px;margin:4px 0}
+.muted{color:var(--muted);font-size:14px}
+#claimBox{position:fixed;inset:auto 16px 16px auto;max-width:min(520px,calc(100vw - 32px));background:var(--card);border:1px solid var(--strong);border-radius:14px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;z-index:9}
+#claimBox q{display:block;color:var(--muted);font-style:italic;font-size:14px;margin:6px 0;quotes:none}
+.list button{display:block;width:100%;text-align:left;margin:6px 0;background:var(--card);color:var(--text);border-color:var(--border);border-radius:12px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi div{background:var(--bg);border-radius:12px;padding:10px}
+.kpi b{display:block;font-size:24px;color:var(--deep)}
+footer{margin-top:24px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="mode" id="mode">連線中…</span>
+  <h1>貓糧標籤助理</h1>
+  <p>拍標籤 → 視覺 LLM 與 OCR 交叉讀數字 → 飼主確認 → Agent 呼叫計算工具 → 回答附指引出處，並逐句核對引用。</p>
+</header>
+
+<section class="card" id="replayBox" hidden>
+  <h2>真實執行紀錄（重播）</h2>
+  <p class="muted">這個公開頁面沒有連到模型，播放的是本機實際執行時存下的紀錄：模型原始輸出、每一次工具呼叫、引用核對結果都原樣保留。照片含品牌，不公開。</p>
+  <div class="kpi" id="kpi"></div>
+  <div class="grid" style="margin-top:12px"><div class="list" id="replayReads"></div><div class="list" id="replayAsks"></div></div>
+</section>
+
+<div class="grid">
+  <section class="card">
+    <h2><span class="step">1</span>讀標籤</h2>
+    <div class="row" id="uploadRow"><input type="file" id="photo" accept="image/*"><button id="readBtn" disabled>讀標籤</button></div>
+    <img class="preview" id="preview" alt="標籤照片預覽">
+    <p class="muted" id="readInfo"></p>
+    <table id="readTable" hidden><thead><tr><th>欄位</th><th>視覺 LLM</th><th>OCR</th><th>採用（可修改）</th><th>比對</th></tr></thead><tbody></tbody></table>
+    <ul class="checks" id="checks"></ul>
+    <details id="vlmRaw" hidden><summary>視覺 LLM 原始輸出</summary><pre></pre></details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">2</span>貓的資料與問題</h2>
+    <div class="form">
+      <label>體重（公斤）<input type="number" id="w" step="0.1" min="0.5" max="15" value="4"></label>
+      <label>生活階段<select id="stage"><option value="adult">成貓</option><option value="kitten">幼貓</option></select></label>
+      <label>活動量<select id="act"><option value="indoor">結紮或住室內</option><option value="active">沒結紮、會外出</option></select></label>
+      <label>月齡（幼貓）<input type="number" id="age" step="0.5" min="0" max="12"></label>
+      <label>體態評分（9 分制）<select id="bcs"><option value="">不知道</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+      <label>完整食品？<select id="purpose"><option value="complete">主食（完整）</option><option value="complementary">副食／點心</option></select></label>
+    </div>
+    <div class="chips" id="presets"></div>
+    <textarea id="q" placeholder="例如：這罐一天要餵多少克？蛋白質有沒有達到 FEDIAF 的最低建議？"></textarea>
+    <div class="row" style="margin-top:8px"><button id="askBtn">問 Agent</button><span class="muted" id="askInfo"></span></div>
+    <div id="answer"></div>
+  </section>
+</div>
+
+<div id="claimBox" role="dialog" aria-live="polite"></div>
+<footer>資料：貓糧 LLM Wiki（HW10）、FEDIAF 2025、WSAVA、AAHA、AAFP、FDA 等 9 份來源；每條出處都回原文逐頁比對。工具只陳述數字與參考值，不下診斷、不評論特定食品。</footer>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NAMES = { protein: "粗蛋白 %", fat: "粗脂肪 %", fiber: "粗纖維 %", moisture: "水分 %", ash: "灰分 %", calcium: "鈣 %", phosphorus: "磷 %", kcal_per_100g: "熱量 大卡/100g" };
+let CLAIMS = { claims: {}, sources: {} }, LIVE = false, REPLAY = null;
+const PRESETS = ["這罐一天要餵多少克？", "換成乾物基礎，蛋白質是多少？有沒有達到 FEDIAF 的最低建議？", "為什麼罐頭的蛋白質百分比看起來比乾糧低？", "標籤沒寫熱量，每 100 克大概幾大卡？", "零食一天可以給多少？", "貓可以喝牛奶嗎？"];
+
+function badge(status) {
+  const cls = status === "一致" ? "b-ok" : status.startsWith("都沒") ? "b-none" : "b-warn";
+  return `<span class="badge ${cls}">${esc(status)}</span>`;
+}
+function fmt(v) { return v == null ? "—" : String(+(+v).toFixed(2)); }
+
+function renderRead(res, editable) {
+  const tb = $("#readTable tbody");
+  tb.innerHTML = res.rows.map((r) => `<tr><td>${esc(NAMES[r.field] || r.field)}</td><td>${fmt(r.vlm)}</td><td>${fmt(r.ocr)}</td>
+    <td>${editable ? `<input type="number" step="0.01" data-f="${r.field}" value="${r.value ?? ""}">` : fmt(r.value)}</td><td>${badge(r.status)}</td></tr>`).join("");
+  $("#readTable").hidden = false;
+  const notes = (res.notes || []).map((t) => ({ level: "warn", text: t }));
+  if (res.other_panels) notes.push({ level: "warn", text: "其他語言區的不同數字：" + res.other_panels });
+  $("#checks").innerHTML = [...notes, ...res.checks].map((c) => `<li class="l-${c.level}">${esc(c.text)}</li>`).join("");
+  $("#readInfo").textContent = `讀的是：${res.panel || "—"}（${res.basis === "per_serving" ? "每份含量，已由程式換算" : "百分比"}）${res.seconds ? "，花了 " + res.seconds + " 秒" : ""}。不一致或只有一邊讀到的欄位，請對照包裝修改後再問。`;
+  if (res.vlm_raw) { $("#vlmRaw").hidden = false; $("#vlmRaw pre").textContent = res.vlm_raw; }
+}
+
+function labelNow() {
+  const out = {};
+  document.querySelectorAll("#readTable input").forEach((i) => { if (i.value !== "") out[i.dataset.f] = +i.value; });
+  return out;
+}
+function catNow() {
+  const c = { "體重公斤": +$("#w").value, "生活階段": $("#stage").value === "kitten" ? "幼貓" : "成貓",
+    "活動量": $("#act").value === "indoor" ? "結紮或住室內" : "沒結紮、會外出", "食品用途": $("#purpose").value === "complete" ? "完整主食" : "副食或點心" };
+  if ($("#age").value) c["月齡"] = +$("#age").value;
+  if ($("#bcs").value) c["體態評分"] = +$("#bcs").value;
+  return c;
+}
+
+function citeHTML(text) {
+  let h = esc(text).replace(/[‐-―−]/g, "-");
+  h = h.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  h = h.replace(/((?:C|F)-[A-Z]+-\d{2})/g, (m) => `<button class="cite" data-c="${m}">${m}</button>`);
+  const lines = h.split("\n").filter((l) => l.trim());
+  const items = lines.map((l) => l.replace(/^\s*[-•]\s*/, ""));
+  return lines.every((l) => /^\s*[-•]/.test(l)) ? `<ul>${items.map((l) => `<li>${l}</li>`).join("")}</ul>` : lines.map((l) => `<p style="margin:4px 0">${l}</p>`).join("");
+}
+
+function renderAnswer(r) {
+  const tools = (r.trace || []).map((t) => `<div class="tool"><b>${esc(t.tool)}</b>（${esc(JSON.stringify(t.args))}）<pre>${esc(JSON.stringify(t.result, null, 1))}</pre></div>`).join("") || '<p class="muted">沒有呼叫工具</p>';
+  const chk = r.check || {};
+  const sents = (chk.sentences || []).map((s) => `<div class="sent">${s.supported ? "✓" : "✗"} ${esc(s.text)} <span class="muted">${esc(s.supported ? "" : s.why || "")}</span></div>`).join("");
+  const draft = r.first_draft ? `<details open><summary>初稿被引用核對退回（${r.first_draft.check.unsupported.length} 句沒有出處支持）</summary>
+      <div class="answer" style="background:#f4f2ec">${citeHTML(r.first_draft.answer)}</div>
+      ${r.first_draft.check.unsupported.map((x) => `<div class="sent">✗ ${esc(x.text)}<br><span class="muted">原因：${esc(x.why || "")}</span></div>`).join("")}</details>` : "";
+  const removed = (r.removed || []).length ? `<p class="muted">程式刪掉的句子：${r.removed.map(esc).join("；")}</p>` : "";
+  $("#answer").innerHTML = `<div class="answer">${citeHTML(r.answer)}</div>
+    <p class="muted">引用 ${r.cited?.length || 0} 條出處，${(r.not_from_tools || []).length ? "有編號不在工具結果裡：" + r.not_from_tools.join("、") : "都出自這次的工具或檢索結果"}${r.seconds ? "；花了 " + r.seconds + " 秒" : ""}。點編號看原文。</p>
+    ${draft}${removed}
+    <details><summary>工具呼叫（${(r.trace || []).length} 次）</summary>${tools}</details>
+    <details><summary>引用核對（逐句）</summary>${chk.skipped ? `<p class="muted">${esc(chk.skipped)}</p>` : sents || '<p class="muted">—</p>'}</details>`;
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".cite");
+  const box = $("#claimBox");
+  if (!b) { if (!e.target.closest("#claimBox")) box.style.display = "none"; return; }
+  const c = CLAIMS.claims[b.dataset.c];
+  if (!c) return;
+  const s = CLAIMS.sources[c.src] || {};
+  box.innerHTML = `<b>${esc(b.dataset.c)}</b>　${esc(c.zh)}<q>“${esc(c.quote)}”</q><span class="muted">${esc(s.short || c.src)}，p.${c.page}${c.figure ? "（圖表，人工對照）" : ""}　<a href="${esc(s.url || "#")}" target="_blank" rel="noopener">原文</a></span>`;
+  box.style.display = "block";
+});
+
+$("#photo").addEventListener("change", () => {
+  const f = $("#photo").files[0];
+  if (!f) return;
+  $("#preview").src = URL.createObjectURL(f);
+  $("#preview").style.display = "block";
+  $("#readBtn").disabled = !LIVE;
+});
+$("#readBtn").addEventListener("click", async () => {
+  const f = $("#photo").files[0];
+  if (!f) return;
+  $("#readBtn").disabled = true;
+  $("#readInfo").textContent = "讀取中（視覺 LLM＋OCR）…";
+  try {
+    const r = await fetch("/api/read", { method: "POST", body: await f.arrayBuffer() }).then((x) => x.json());
+    if (r.error) throw new Error(r.error);
+    renderRead(r, true);
+  } catch (err) { $("#readInfo").textContent = "失敗：" + err.message; }
+  $("#readBtn").disabled = false;
+});
+$("#askBtn").addEventListener("click", async () => {
+  if (!LIVE) return;
+  const q = $("#q").value.trim();
+  if (!q) return;
+  $("#askBtn").disabled = true;
+  $("#askInfo").textContent = "Agent 思考中（選工具 → 計算 → 檢索 → 引用核對）…";
+  $("#answer").innerHTML = "";
+  try {
+    const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: q, label: labelNow(), cat: catNow() }) }).then((x) => x.json());
+    if (r.error) throw new Error(r.error);
+    renderAnswer(r);
+    $("#askInfo").textContent = "";
+  } catch (err) { $("#askInfo").textContent = "失敗：" + err.message; }
+  $("#askBtn").disabled = false;
+});
+$("#presets").innerHTML = PRESETS.map((p) => `<button class="chip" type="button">${esc(p)}</button>`).join("");
+$("#presets").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) $("#q").value = b.textContent; });
+
+function setupReplay(data) {
+  REPLAY = data;
+  $("#replayBox").hidden = false;
+  $("#uploadRow").hidden = true;
+  $("#askBtn").hidden = true;
+  const s = data.summary || {};
+  $("#kpi").innerHTML = (s.kpi || []).map((k) => `<div><span class="muted">${esc(k.label)}</span><b>${esc(k.value)}</b><span class="muted">${esc(k.note || "")}</span></div>`).join("");
+  $("#replayReads").innerHTML = "<h2>讀標籤紀錄</h2>" + data.reads.map((r, i) => `<button data-r="${i}">${esc(r.title)}</button>`).join("");
+  $("#replayAsks").innerHTML = "<h2>Agent 問答紀錄</h2>" + data.asks.map((r, i) => `<button data-a="${i}">${esc(r.title)}</button>`).join("");
+  $("#replayBox").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.r != null) { renderRead(data.reads[+b.dataset.r], false); $("#readTable").scrollIntoView({ behavior: "smooth", block: "center" }); }
+    if (b.dataset.a != null) {
+      const a = data.asks[+b.dataset.a];
+      $("#q").value = a.question;
+      renderAnswer(a);
+      $("#answer").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+}
+
+(async () => {
+  CLAIMS = await fetch("claims.json").then((r) => r.json()).catch(() => CLAIMS);
+  try {
+    const h = await fetch("/api/health").then((r) => r.json());
+    LIVE = !!h.ok;
+  } catch { LIVE = false; }
+  if (LIVE) { $("#mode").textContent = "即時模式（本機）"; return; }
+  $("#mode").textContent = "重播模式"; $("#mode").classList.add("replay");
+  const data = await fetch("replays.json").then((r) => r.json()).catch(() => null);
+  if (data) setupReplay(data);
+})();
+</script>
+</body>
+</html>

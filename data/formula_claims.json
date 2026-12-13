@@ -1,0 +1,59 @@
+{
+  "_說明": "計算工具用到、但 HW10 Wiki 與 HW11 計算器沒有的出處。格式同 HW10：中文只寫原句裡有的意思；原句用「…」跳過中間不相關的字，各段要依序出現在同一頁。",
+  "claims": {
+    "F-ME-01": {
+      "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+      "page": 50,
+      "zh": "預估代謝能的第一步：總能（大卡）＝ 5.7 × 粗蛋白% ＋ 9.4 × 粗脂肪% ＋ 4.1 ×（無氮抽出物% ＋ 粗纖維%）",
+      "quote": "GE (kcal) = (5.7 x % crude protein) + (9.4 x % crude fat) + [4.1 x (% NFE + % crude fibre)]"
+    },
+    "F-ME-02": {
+      "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+      "page": 50,
+      "zh": "第二步，貓的能量消化率% ＝ 87.9 － 0.88 × 乾物中的粗纖維%",
+      "quote": "Cats: % energy digestibility = 87.9 – (0.88 x % crude fibre in DM)"
+    },
+    "F-ME-03": {
+      "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+      "page": 50,
+      "zh": "第三步，可消化能（大卡）＝ 總能 × 能量消化率 ÷ 100",
+      "quote": "kcal DE = (kcal GE x energy digestibilty) / 100"
+    },
+    "F-ME-04": {
+      "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+      "page": 50,
+      "zh": "第四步，貓的代謝能（大卡）＝ 可消化能 － 0.77 × 粗蛋白%",
+      "quote": "Cats: kcal ME = kcal DE – (0.77 x % crude protein)"
+    },
+    "F-ME-05": {
+      "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+      "page": 50,
+      "zh": "貓狗的乾糧和濕糧，都要用這個四步驟計算代謝能（NRC 2006 的預估公式）",
+      "quote": "a) Predictive Equations (NRC 2006a) for ME in prepared pet foods for dogs and cats For calculation of ME in prepared pet foods for cats and dogs (dry and wet) the following 4-step-calculation has to be used"
+    },
+    "F-REF-01": {
+      "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+      "page": 18,
+      "zh": "成貓完整食品，每 100 克乾物的蛋白質最低建議量：每日熱量需求以 75 大卡 × 體重^0.67 計是 33.3 克，以 100 大卡 × 體重^0.67 計是 25.0 克",
+      "quote": "TABLE III-4a. Unit per 100 g dry matter (DM) … 75 kcal/kg0.67 100 kcal/kg0.67 Protein* g 33.30 25.00"
+    },
+    "F-REF-02": {
+      "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+      "page": 18,
+      "zh": "成貓完整食品，每 100 克乾物的脂肪最低建議量是 9.0 克",
+      "quote": "Unit per 100 g dry matter (DM) … Fat* g 9.00 9.00 9.00"
+    },
+    "F-REF-03": {
+      "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+      "page": 18,
+      "zh": "成貓完整食品，每 100 克乾物的鈣最低建議量：0.53 克（75 大卡）、0.40 克（100 大卡）",
+      "quote": "Unit per 100 g dry matter (DM) … 75 kcal/kg0.67 100 kcal/kg0.67 … Calcium* g 0.53 g 0.40 g"
+    },
+    "F-REF-04": {
+      "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+      "page": 18,
+      "zh": "鈣磷比的最低是 1/1；成貓的營養上限是 2/1",
+      "quote": "Ca / P ratio 1/1 Growth: 1.5/1 (N) Adult: 2/1 (N)"
+    }
+  }
+}

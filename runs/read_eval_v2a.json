@@ -1,0 +1,887 @@
+{
+ "summary": {
+  "items": 8,
+  "fields": 64,
+  "accuracy": {
+   "vlm": 0.859,
+   "ocr": 0.562,
+   "combined": 0.859
+  },
+  "wrong_after_combine": 9,
+  "wrong_flagged_for_owner": 9,
+  "invented_when_label_has_none": {
+   "vlm": 5,
+   "ocr": 2
+  }
+ },
+ "items": [
+  {
+   "item": "A",
+   "form": "wet",
+   "fields": [
+    {
+     "field": "protein",
+     "truth": 16.5,
+     "vlm": 16.5,
+     "ocr": 0.2,
+     "value": 16.5,
+     "status": "不一致",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "fat",
+     "truth": 0.2,
+     "vlm": 0.2,
+     "ocr": 84.0,
+     "value": 0.2,
+     "status": "不一致",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "fiber",
+     "truth": 1.0,
+     "vlm": 1.0,
+     "ocr": null,
+     "value": 1.0,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "moisture",
+     "truth": 84.0,
+     "vlm": 84.0,
+     "ocr": null,
+     "value": 84.0,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "ash",
+     "truth": 3.0,
+     "vlm": 3.0,
+     "ocr": 3.0,
+     "value": 3.0,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "calcium",
+     "truth": null,
+     "vlm": null,
+     "ocr": null,
+     "value": null,
+     "status": "都沒讀到",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "phosphorus",
+     "truth": 0.06,
+     "vlm": 0.06,
+     "ocr": 0.06,
+     "value": 0.06,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "kcal_per_100g",
+     "truth": 66.0,
+     "vlm": 66.0,
+     "ocr": null,
+     "value": 66.0,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    }
+   ],
+   "checks": [
+    {
+     "level": "warn",
+     "text": "加總 104.7%：標示值是「最少／最多」，略超過 100% 可能是正常的；請對照包裝確認，碳水不估算"
+    },
+    {
+     "level": "ok",
+     "text": "加總 104.7%，可以換算（請先逐欄核對）"
+    }
+   ]
+  },
+  {
+   "item": "B",
+   "form": "freeze_dried",
+   "fields": [
+    {
+     "field": "protein",
+     "truth": 54.5,
+     "vlm": 50.0,
+     "ocr": null,
+     "value": 50.0,
+     "status": "只有 LLM",
+     "ok_vlm": false,
+     "ok_ocr": false,
+     "ok_combined": false,
+     "flagged": true
+    },
+    {
+     "field": "fat",
+     "truth": 5.0,
+     "vlm": 50.0,
+     "ocr": null,
+     "value": 50.0,
+     "status": "只有 LLM",
+     "ok_vlm": false,
+     "ok_ocr": false,
+     "ok_combined": false,
+     "flagged": true
+    },
+    {
+     "field": "fiber",
+     "truth": null,
+     "vlm": 5.45,
+     "ocr": null,
+     "value": 5.45,
+     "status": "只有 LLM",
+     "ok_vlm": false,
+     "ok_ocr": true,
+     "ok_combined": false,
+     "flagged": true
+    },
+    {
+     "field": "moisture",
+     "truth": 6.4,
+     "vlm": 63.64,
+     "ocr": null,
+     "value": 63.64,
+     "status": "只有 LLM",
+     "ok_vlm": false,
+     "ok_ocr": false,
+     "ok_combined": false,
+     "flagged": true
+    },
+    {
+     "field": "ash",
+     "truth": 4.1,
+     "vlm": 4.09,
+     "ocr": null,
+     "value": 4.09,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "calcium",
+     "truth": 0.32,
+     "vlm": 0.32,
+     "ocr": null,
+     "value": 0.32,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "phosphorus",
+     "truth": 0.27,
+     "vlm": 0.27,
+     "ocr": null,
+     "value": 0.27,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "kcal_per_100g",
+     "truth": 320.0,
+     "vlm": 320.0,
+     "ocr": null,
+     "value": 320.0,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    }
+   ],
+   "checks": [
+    {
+     "level": "stop",
+     "text": "蛋白＋脂肪＋纖維＋水分＋灰分＝173.2%，超過 110%，一定有讀錯，請對照包裝"
+    }
+   ]
+  },
+  {
+   "item": "C",
+   "form": "dry",
+   "fields": [
+    {
+     "field": "protein",
+     "truth": 28.0,
+     "vlm": 28.0,
+     "ocr": 28.0,
+     "value": 28.0,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "fat",
+     "truth": 10.0,
+     "vlm": 10.0,
+     "ocr": 10.0,
+     "value": 10.0,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "fiber",
+     "truth": null,
+     "vlm": 3.0,
+     "ocr": null,
+     "value": 3.0,
+     "status": "只有 LLM",
+     "ok_vlm": false,
+     "ok_ocr": true,
+     "ok_combined": false,
+     "flagged": true
+    },
+    {
+     "field": "moisture",
+     "truth": 10.0,
+     "vlm": 10.0,
+     "ocr": 10.0,
+     "value": 10.0,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "ash",
+     "truth": 8.0,
+     "vlm": 8.0,
+     "ocr": 8.0,
+     "value": 8.0,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "calcium",
+     "truth": 1.0,
+     "vlm": 1.0,
+     "ocr": 1.0,
+     "value": 1.0,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "phosphorus",
+     "truth": 0.6,
+     "vlm": 0.8,
+     "ocr": 0.6,
+     "value": 0.8,
+     "status": "不一致",
+     "ok_vlm": false,
+     "ok_ocr": true,
+     "ok_combined": false,
+     "flagged": true
+    },
+    {
+     "field": "kcal_per_100g",
+     "truth": null,
+     "vlm": null,
+     "ocr": null,
+     "value": null,
+     "status": "都沒讀到",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": true
+    }
+   ],
+   "checks": [
+    {
+     "level": "ok",
+     "text": "加總 59.0%，可以換算（請先逐欄核對）"
+    }
+   ]
+  },
+  {
+   "item": "D",
+   "form": "dry",
+   "fields": [
+    {
+     "field": "protein",
+     "truth": 32.0,
+     "vlm": 32.0,
+     "ocr": null,
+     "value": 32.0,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "fat",
+     "truth": 13.0,
+     "vlm": 13.0,
+     "ocr": null,
+     "value": 13.0,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "fiber",
+     "truth": 4.0,
+     "vlm": 4.0,
+     "ocr": null,
+     "value": 4.0,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "moisture",
+     "truth": 10.0,
+     "vlm": 10.0,
+     "ocr": 10.0,
+     "value": 10.0,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "ash",
+     "truth": 9.0,
+     "vlm": 9.0,
+     "ocr": null,
+     "value": 9.0,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "calcium",
+     "truth": 1.2,
+     "vlm": 1.2,
+     "ocr": 1.2,
+     "value": 1.2,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "phosphorus",
+     "truth": 0.8,
+     "vlm": 0.8,
+     "ocr": 0.8,
+     "value": 0.8,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "kcal_per_100g",
+     "truth": 370.0,
+     "vlm": 370.0,
+     "ocr": null,
+     "value": 370.0,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    }
+   ],
+   "checks": [
+    {
+     "level": "ok",
+     "text": "加總 68.0%，可以換算（請先逐欄核對）"
+    }
+   ]
+  },
+  {
+   "item": "E",
+   "form": "wet",
+   "fields": [
+    {
+     "field": "protein",
+     "truth": 7.0,
+     "vlm": 7.0,
+     "ocr": null,
+     "value": 7.0,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "fat",
+     "truth": 1.0,
+     "vlm": 1.0,
+     "ocr": null,
+     "value": 1.0,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "fiber",
+     "truth": 0.5,
+     "vlm": 0.5,
+     "ocr": null,
+     "value": 0.5,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "moisture",
+     "truth": 88.0,
+     "vlm": 88.0,
+     "ocr": null,
+     "value": 88.0,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "ash",
+     "truth": null,
+     "vlm": null,
+     "ocr": null,
+     "value": null,
+     "status": "都沒讀到",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "calcium",
+     "truth": null,
+     "vlm": null,
+     "ocr": null,
+     "value": null,
+     "status": "都沒讀到",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "phosphorus",
+     "truth": null,
+     "vlm": null,
+     "ocr": null,
+     "value": null,
+     "status": "都沒讀到",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "kcal_per_100g",
+     "truth": null,
+     "vlm": null,
+     "ocr": null,
+     "value": null,
+     "status": "都沒讀到",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": true
+    }
+   ],
+   "checks": [
+    {
+     "level": "ok",
+     "text": "加總 96.5%，可以換算（請先逐欄核對）"
+    }
+   ]
+  },
+  {
+   "item": "F",
+   "form": "wet",
+   "fields": [
+    {
+     "field": "protein",
+     "truth": 7.0,
+     "vlm": 7.0,
+     "ocr": null,
+     "value": 7.0,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "fat",
+     "truth": 1.0,
+     "vlm": 1.0,
+     "ocr": 1.0,
+     "value": 1.0,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "fiber",
+     "truth": 0.5,
+     "vlm": 0.5,
+     "ocr": null,
+     "value": 0.5,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "moisture",
+     "truth": 88.0,
+     "vlm": 88.0,
+     "ocr": 0.5,
+     "value": 88.0,
+     "status": "不一致",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "ash",
+     "truth": null,
+     "vlm": 0.6,
+     "ocr": null,
+     "value": 0.6,
+     "status": "只有 LLM",
+     "ok_vlm": false,
+     "ok_ocr": true,
+     "ok_combined": false,
+     "flagged": true
+    },
+    {
+     "field": "calcium",
+     "truth": null,
+     "vlm": 0.1,
+     "ocr": null,
+     "value": 0.1,
+     "status": "只有 LLM",
+     "ok_vlm": false,
+     "ok_ocr": true,
+     "ok_combined": false,
+     "flagged": true
+    },
+    {
+     "field": "phosphorus",
+     "truth": null,
+     "vlm": 0.1,
+     "ocr": null,
+     "value": 0.1,
+     "status": "只有 LLM",
+     "ok_vlm": false,
+     "ok_ocr": true,
+     "ok_combined": false,
+     "flagged": true
+    },
+    {
+     "field": "kcal_per_100g",
+     "truth": null,
+     "vlm": null,
+     "ocr": null,
+     "value": null,
+     "status": "都沒讀到",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": true
+    }
+   ],
+   "checks": [
+    {
+     "level": "ok",
+     "text": "加總 97.1%，可以換算（請先逐欄核對）"
+    }
+   ]
+  },
+  {
+   "item": "G",
+   "form": "wet",
+   "fields": [
+    {
+     "field": "protein",
+     "truth": 8.0,
+     "vlm": 8.0,
+     "ocr": 8.0,
+     "value": 8.0,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "fat",
+     "truth": 1.0,
+     "vlm": 1.0,
+     "ocr": 1.0,
+     "value": 1.0,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "fiber",
+     "truth": 0.5,
+     "vlm": 0.5,
+     "ocr": null,
+     "value": 0.5,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "moisture",
+     "truth": 87.0,
+     "vlm": 87.0,
+     "ocr": 87.0,
+     "value": 87.0,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "ash",
+     "truth": null,
+     "vlm": null,
+     "ocr": null,
+     "value": null,
+     "status": "都沒讀到",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "calcium",
+     "truth": null,
+     "vlm": null,
+     "ocr": null,
+     "value": null,
+     "status": "都沒讀到",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "phosphorus",
+     "truth": null,
+     "vlm": null,
+     "ocr": 0.5,
+     "value": null,
+     "status": "只有 OCR（未採用）",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "kcal_per_100g",
+     "truth": null,
+     "vlm": null,
+     "ocr": null,
+     "value": null,
+     "status": "都沒讀到",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": true
+    }
+   ],
+   "checks": [
+    {
+     "level": "ok",
+     "text": "加總 96.5%，可以換算（請先逐欄核對）"
+    }
+   ]
+  },
+  {
+   "item": "H",
+   "form": "wet",
+   "fields": [
+    {
+     "field": "protein",
+     "truth": 8.0,
+     "vlm": 8.0,
+     "ocr": 8.0,
+     "value": 8.0,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "fat",
+     "truth": 1.0,
+     "vlm": 1.0,
+     "ocr": 1.0,
+     "value": 1.0,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "fiber",
+     "truth": 0.5,
+     "vlm": 0.5,
+     "ocr": null,
+     "value": 0.5,
+     "status": "只有 LLM",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "moisture",
+     "truth": 87.0,
+     "vlm": 87.0,
+     "ocr": 87.0,
+     "value": 87.0,
+     "status": "一致",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": false
+    },
+    {
+     "field": "ash",
+     "truth": null,
+     "vlm": null,
+     "ocr": null,
+     "value": null,
+     "status": "都沒讀到",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "calcium",
+     "truth": null,
+     "vlm": null,
+     "ocr": null,
+     "value": null,
+     "status": "都沒讀到",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "phosphorus",
+     "truth": null,
+     "vlm": null,
+     "ocr": 0.5,
+     "value": null,
+     "status": "只有 OCR（未採用）",
+     "ok_vlm": true,
+     "ok_ocr": false,
+     "ok_combined": true,
+     "flagged": true
+    },
+    {
+     "field": "kcal_per_100g",
+     "truth": null,
+     "vlm": null,
+     "ocr": null,
+     "value": null,
+     "status": "都沒讀到",
+     "ok_vlm": true,
+     "ok_ocr": true,
+     "ok_combined": true,
+     "flagged": true
+    }
+   ],
+   "checks": [
+    {
+     "level": "ok",
+     "text": "加總 96.5%，可以換算（請先逐欄核對）"
+    }
+   ]
+  }
+ ]
+}
