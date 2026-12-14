@@ -216,6 +216,32 @@ def checks(v: dict) -> list:
     k = v.get("kcal_per_100g")
     if k is not None and not 20 <= k <= 800:
         out.append({"level": "warn", "text": f"熱量 {k} 大卡／100 克不太合理，可能是單位讀錯（每公斤還是每 100 克？）"})
+    kcal_check(v, out)
     if not any(c["level"] == "stop" for c in out):
         out.append({"level": "ok", "text": f"加總 {s:.1f}%，可以換算（請先逐欄核對）"})
     return out
+
+
+def kcal_check(v: dict, out: list):
+    """熱量交叉檢查：標籤有寫熱量時，用讀到的成分代入 NRC 四步驟公式（F-ME-01～05）估一次，兩者差太多就是有數字讀錯。
+    門檻依實拍標籤定：標準答案 D 差 -4%、B（沒標纖維，當 0）差 +19%；B 被讀成蛋白 1 g 時差 -63%。"""
+    from . import tools
+    k = v.get("kcal_per_100g")
+    need = ["protein", "fat", "moisture", "ash"]
+    if k is None or any(v.get(f) is None for f in need) or not 20 <= k <= 800:
+        return
+    args = {f: v[f] for f in need}
+    args["fiber"] = v.get("fiber") or 0
+    try:
+        est = tools.analyze_label(**args).get("me_nrc_kcal_per_100g")
+    except Exception:     # 數字本身不合理（例如加總超過 100%），前面的檢查已經處理
+        return
+    if not est:
+        return
+    diff = est / k - 1
+    note = "（纖維沒寫，當 0 算）" if v.get("fiber") is None else ""
+    text = f"熱量交叉檢查：用讀到的成分估算每 100 克約 {est:.0f} 大卡{note}，標籤寫 {k:.0f} 大卡，差 {diff:+.0%}"
+    if abs(diff) > 0.30:
+        out.append({"level": "stop", "text": text + "，差太多，一定有數字讀錯，請逐欄對照包裝"})
+    elif abs(diff) > 0.15:
+        out.append({"level": "warn", "text": text + "，請對照包裝確認"})

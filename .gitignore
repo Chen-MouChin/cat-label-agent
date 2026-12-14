@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 eval/private/
 *.log
+video/out/
+runs/demo/

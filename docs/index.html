@@ -47,6 +47,7 @@ td input{width:5.6em;min-height:34px}
 .chip{background:var(--card);color:var(--deep);border:1px solid var(--primary);min-height:34px;font-size:14px;padding:4px 12px}
 .answer{background:var(--pale);border-radius:12px;padding:12px 14px;margin-top:10px}
 .answer ul{margin:4px 0;padding-left:1.2em}
+.mdt{background:#fff;margin:6px 0}.mdt th,.mdt td{padding:4px 8px}
 .cite{border:0;background:var(--card);color:var(--deep);font-size:12px;font-family:ui-monospace,Consolas,monospace;border-radius:6px;padding:0 6px;min-height:22px;text-decoration:underline dotted;margin:0 2px}
 details{margin-top:10px;border-top:1px solid var(--border);padding-top:8px}
 summary{cursor:pointer;color:var(--deep);font-weight:600;min-height:32px}
@@ -156,12 +157,21 @@ function citeHTML(text) {
   h = h.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
   h = h.replace(/((?:C|F)-[A-Z]+-\d{2})/g, (m) => `<button class="cite" data-c="${m}">${m}</button>`);
   // 連續的「- 」行合成一個清單，其他行當段落（回答常是「標題＋條列」混排）
-  let out = "", inList = false;
+  let out = "", inList = false, rows = [];
+  const flush = () => { if (!rows.length) return; const [head, ...body] = rows;
+    out += `<table class="mdt"><tr>${head.map((c) => `<th>${c}</th>`).join("")}</tr>${body.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`; rows = []; };
   for (const l of h.split("\n").filter((x) => x.trim())) {
+    if (/^\s*\|/.test(l)) {      // Markdown 表格
+      if (inList) { out += "</ul>"; inList = false; }
+      if (!/^\s*\|[\s|:-]+\|\s*$/.test(l)) rows.push(l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+      continue;
+    }
+    flush();
     const m = l.match(/^(\s*)[-•]\s*(.*)$/);
     if (m) { out += (inList ? "" : "<ul>") + `<li${m[1].length >= 2 ? ' style="margin-left:1.2em"' : ""}>${m[2]}</li>`; inList = true; }
     else { out += (inList ? "</ul>" : "") + `<p style="margin:6px 0">${l}</p>`; inList = false; }
   }
+  flush();
   return out + (inList ? "</ul>" : "");
 }
 
