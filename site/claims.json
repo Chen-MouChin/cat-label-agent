@@ -1,0 +1,728 @@
+{
+ "sources": {
+  "FEDIAF-NUTRITION-GUIDELINES-2025": {
+   "short": "FEDIAF 2025",
+   "title": "Nutritional Guidelines for Complete and Complementary Pet Food for Cats and Dogs (September 2025)",
+   "year": 2025,
+   "url": "https://europeanpetfood.org/wp-content/uploads/2025/09/FEDIAF-Nutritional-Guidelines_2025-ONLINE.pdf"
+  },
+  "FEDIAF-CARBOHYDRATES-FACTSHEET": {
+   "short": "FEDIAF 碳水",
+   "title": "Carbohydrates in Dog and Cat Food (FEDIAF Scientific Advisory Board Expert Review)",
+   "year": 2019,
+   "url": "https://europeanpetfood.org/wp-content/uploads/2022/03/FEDIAF_Carbohydrates-OnlineK.pdf"
+  },
+  "FDA-PET-FOOD-LABELS-GENERAL": {
+   "short": "FDA 標籤",
+   "title": "Pet Food Labels - General",
+   "year": 2019,
+   "url": "https://web.archive.org/web/20190423023009/https://www.fda.gov/AnimalVeterinary/ResourcesforYou/AnimalHealthLiteracy/ucm047113.htm"
+  },
+  "WSAVA-SELECTING-PET-FOODS-2021": {
+   "short": "WSAVA 選食物",
+   "title": "WSAVA Global Nutrition Committee: Guidelines on Selecting Pet Foods",
+   "year": 2021,
+   "url": "https://wsava.org/wp-content/uploads/2021/04/Selecting-a-pet-food-for-your-pet-updated-2021_WSAVA-Global-Nutrition-Toolkit.pdf"
+  },
+  "WSAVA-CALORIE-CAT-2020": {
+   "short": "WSAVA 熱量",
+   "title": "Calorie Needs for an Average Healthy Adult Cat in Ideal Body Condition",
+   "year": 2020,
+   "url": "https://wsava.org/wp-content/uploads/2020/07/Calorie-Needs-for-Healthy-Adult-Cats-updated-July-2020.pdf"
+  },
+  "WSAVA-NUTRITION-2011": {
+   "short": "WSAVA 2011",
+   "title": "WSAVA Nutritional Assessment Guidelines",
+   "year": 2011,
+   "url": "https://wsava.org/wp-content/uploads/2020/01/WSAVA-Nutrition-Assessment-Guidelines-2011-JSAP.pdf"
+  },
+  "AAFP-NUTRITION-2018": {
+   "short": "AAFP 2018",
+   "title": "Feline feeding programs: addressing behavioral needs to improve feline health and wellbeing",
+   "year": 2018,
+   "url": "https://catvets.com/resource/guidelines-practice-guidelines-how-to-feed-how-to-feed-a-cat-consensus-statement/"
+  },
+  "AAHA-NUTRITION-2021": {
+   "short": "AAHA 2021",
+   "title": "2021 AAHA Nutrition and Weight Management Guidelines for Dogs and Cats",
+   "year": 2021,
+   "url": "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/new-2021-aaha-nutrition-and-weight-management-guidelines-with-ref.pdf"
+  },
+  "DELGADO-2020-FEEDING-WELLBEING": {
+   "short": "Delgado 2020",
+   "title": "Feeding Cats for Optimal Mental and Behavioral Well-Being",
+   "year": 2020,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7415653/"
+  }
+ },
+ "claims": {
+  "C-BEH-02": {
+   "src": "AAFP-NUTRITION-2018",
+   "page": 1,
+   "zh": "貓喜歡經常吃、而且單獨吃",
+   "quote": "Cats are solitary predators that consume small prey, and they prefer to eat often and alone",
+   "from": "HW10 Wiki"
+  },
+  "C-TRT-01": {
+   "src": "AAFP-NUTRITION-2018",
+   "page": 2,
+   "zh": "零食永遠不要超過總飲食的 10%，而且零食的熱量要算進每天的份量",
+   "quote": "Treats should never amount to more than 10% of the total diet, and treat calories must be included when calculating daily food allowances",
+   "from": "HW10 Wiki"
+  },
+  "C-FEED-02": {
+   "src": "AAFP-NUTRITION-2018",
+   "page": 2,
+   "zh": "益智餵食器和把飼料藏在家裡各處，可以增加活動、提供身心刺激",
+   "quote": "Using puzzle feeders and hiding kibbles around the home increases activity, provides mental and physical stimulation",
+   "from": "HW10 Wiki"
+  },
+  "C-FEED-09": {
+   "src": "AAFP-NUTRITION-2018",
+   "page": 3,
+   "zh": "益智餵食器有簡單有複雜，有固定的也有會滾動的，乾糧和濕食都有；有些要貓撥弄餵食器，或用爪子、舌頭才拿得到食物",
+   "quote": "Puzzle feeders vary in their complexity, can be stationary or rolling, and can be designed for dry or wet foods. Some types require more effort than others on the part of the cat to obtain food, either by manipulation of the feeder or by the use of paws or tongue to reach the food",
+   "from": "HW10 Wiki"
+  },
+  "C-FEED-01": {
+   "src": "AAFP-NUTRITION-2018",
+   "page": 3,
+   "zh": "每天的份量要分成多次小餐，分散在一整天 24 小時裡餵，可以的話用益智餵食器",
+   "quote": "The cat’s daily food allowance should be split into multiple small meals and fed throughout the 24 h period, using puzzle feeders when possible",
+   "from": "HW10 Wiki"
+  },
+  "C-FEED-05": {
+   "src": "AAFP-NUTRITION-2018",
+   "page": 3,
+   "zh": "份量可以用數位電子秤（公克）量",
+   "quote": "help determine the best way to measure food portions, either by using a digital gram kitchen scale",
+   "from": "HW10 Wiki"
+  },
+  "C-KCAL-06": {
+   "src": "AAFP-NUTRITION-2018",
+   "page": 3,
+   "zh": "大多數家貓結紮又不太活動，熱量可以先從每公斤體重每天 40–66 大卡開始算",
+   "quote": "Most house cats are neutered and minimally active. Therefore, use 40–66 kcal/kg body weight/day as a starting point for determining calorie intake",
+   "from": "HW10 Wiki"
+  },
+  "C-BCS-02": {
+   "src": "AAFP-NUTRITION-2018",
+   "page": 3,
+   "zh": "真正需要的熱量，是能讓貓維持理想體態的量（9 分制的 4–5 分）",
+   "quote": "The true caloric requirement is the amount needed to maintain a cat in optimal body condition (2.5–3/5 or 4–5/9 on a body condition scoring [BCS] scale)",
+   "from": "HW10 Wiki"
+  },
+  "C-BCS-06": {
+   "src": "AAFP-NUTRITION-2018",
+   "page": 3,
+   "zh": "因此，獸醫和飼主要經常看體態，再適當調整餵的量",
+   "quote": "Therefore, veterinarians and clients need to monitor body condition frequently and adjust the amount fed appropriately",
+   "from": "HW10 Wiki"
+  },
+  "C-FEED-03": {
+   "src": "AAFP-NUTRITION-2018",
+   "page": 4,
+   "zh": "多貓家庭要有好幾個彼此看不到的餵食點",
+   "quote": "Feeding plans should include multiple feeding stations that are visually separated",
+   "from": "HW10 Wiki"
+  },
+  "C-FEED-04": {
+   "src": "AAFP-NUTRITION-2018",
+   "page": 4,
+   "zh": "餵食點不要靠近砂盆",
+   "quote": "Additionally, feeding stations should not be close to litter boxes",
+   "from": "HW10 Wiki"
+  },
+  "C-BCS-03": {
+   "src": "AAHA-NUTRITION-2021",
+   "page": 1,
+   "zh": "包含體態評分和肌肉評分的營養評估，最好每次看診都做",
+   "quote": "A nutritional assessment, including a body condition score and muscle condition score, is a screening evaluation that should ideally be performed at every examination",
+   "from": "HW10 Wiki"
+  },
+  "C-FEED-06": {
+   "src": "AAHA-NUTRITION-2021",
+   "page": 6,
+   "zh": "會掉飼料的玩具或自動餵食器，可以控制貓能不能吃到、吃多少",
+   "quote": "Food-dispensing toys or automated feeders are useful to control food access and amount",
+   "from": "HW10 Wiki"
+  },
+  "C-ADQ-07": {
+   "src": "AAHA-NUTRITION-2021",
+   "page": 6,
+   "zh": "AAFCO 的營養充足聲明，說明這份飼料是否含有所有必需營養素、比例正確，可以長期餵食標示的生命階段",
+   "quote": "nutritional adequacy statement indicates whether a commercial diet contains all the required nutrients in the correct ratios (i.e., “complete and balanced”) for long-term feeding to the specified life stage",
+   "from": "HW10 Wiki"
+  },
+  "C-TRT-02": {
+   "src": "AAHA-NUTRITION-2021",
+   "page": 6,
+   "zh": "零食、點心和營養補充品不需要營養充足聲明",
+   "quote": "Treats, snacks, and supplements do not require a nutritional adequacy statement",
+   "from": "HW10 Wiki"
+  },
+  "C-FEED-07": {
+   "src": "DELGADO-2020-FEEDING-WELLBEING",
+   "page": 4,
+   "zh": "少量多餐最接近貓觀察到的進食偏好",
+   "quote": "Offering small, frequent meals would be most similar to cats’ observed preferences",
+   "from": "HW10 Wiki"
+  },
+  "C-FEED-08": {
+   "src": "DELGADO-2020-FEEDING-WELLBEING",
+   "page": 4,
+   "zh": "不管怎麼餵，都要用秤追蹤貓一天總共吃了多少",
+   "quote": "owners should track the overall daily intake of their cat by weighing food with a scale",
+   "from": "HW10 Wiki"
+  },
+  "C-LBL-01": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "產品名稱只寫一種食材（例如「鮪魚貓糧」）時，扣掉加工用水，這個食材至少要佔 95%",
+   "quote": "at least 95% of the product must be the named ingredient (beef or tuna, respectively), not counting the water added for processing",
+   "from": "HW10 Wiki"
+  },
+  "C-LBL-02": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "名稱加上「Dinner」「Formula」這類字時，點名的食材只要佔 25% 以上（不到 95%）",
+   "quote": "If the named ingredients comprise at least 25% of the product (not counting the water for processing), but less than 95%, the name must include a qualifying descriptive term, such as “Dinner” as in \"Beef Dinner for Dogs.\" Counting the added water, the named ingredients still must comprise 10% of the product. Many descriptors other than \"dinner\" are used, however, with \"Platter,\" \"Entree,\" \"Nuggets\" and \"Formula\" being a few examples",
+   "from": "HW10 Wiki"
+  },
+  "C-LBL-03": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "「Tuna Cat Food」至少要含 95% 鮪魚，「Cat Food With Tuna」只要 3%",
+   "quote": "whereas the latter example must contain at least 95% tuna, the first needs only 3%",
+   "from": "HW10 Wiki"
+  },
+  "C-LBL-04": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "成分表照重量排序，而且是加進去時含水的重量",
+   "quote": "The weights of ingredients are determined as they are added in the formulation, including their inherent water content",
+   "from": "HW10 Wiki"
+  },
+  "C-LBL-06": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "鮮肉大約 75% 是水；肉粉在加工時去掉了水和脂肪，水分只有大約 10%，剩下的大多是蛋白質和礦物質",
+   "quote": "meat is very high in moisture (approximately 75% water). On the other hand, water and fat are removed from meat meal, so it is only 10% moisture (what's left is mostly protein and minerals)",
+   "from": "HW10 Wiki"
+  },
+  "C-LBL-09": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "FDA 舉例：一款成分表第一項是「肉」、第二項是玉米；它的廠商說對手那款第一項是玉米、第二項才是「肉粉」，暗示對手的動物性蛋白質比較少",
+   "quote": "For example, one pet food may list \"meat\" as its first ingredient, and \"corn\" as the second ingredient. The manufacturer doesn't hesitate to point out that its competitor lists \"corn\" first (\"meat meal\" is second), suggesting the competitor's product has less animal-source protein than its own",
+   "from": "HW10 Wiki"
+  },
+  "C-LBL-07": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "在這個例子裡，把兩款都換算成乾物比較，可以看出對手那款（第二個產品）來自肉粉的動物性蛋白質，比第一款來自鮮肉的還多，雖然成分表的排序看起來相反",
+   "quote": "If we could compare both products on a dry matter basis (mathematically \"remove\" the water from both ingredients), one could see that the second product had more animal-source protein from meat meal than the first product had from meat, even though the ingredient list suggests otherwise",
+   "from": "HW10 Wiki"
+  },
+  "C-LBL-08": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "這不代表第二個產品的「肉」比較多，甚至不代表它含有肉；肉粉本身不算是肉，因為大部分脂肪和水已經在提煉時去掉",
+   "quote": "That is not to say that the second product has more \"meat\" than the first, or in fact, any meat at all. Meat meal is not meat per se, since most of the fat and water have been removed by rendering",
+   "from": "HW10 Wiki"
+  },
+  "C-DM-01": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "乾物百分比＝100% 減去標籤上的水分百分比",
+   "quote": "The percentage of dry matter of the product is equal to 100% minus the percentage of moisture guaranteed on the label",
+   "from": "HW10 Wiki"
+  },
+  "C-DM-02": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "換成乾物基礎：保證值 ÷ 乾物百分比 × 100",
+   "quote": "the percent guarantee should be divided by the percentage of the dry matter, then multiplied by 100",
+   "from": "HW10 Wiki"
+  },
+  "C-DM-07": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "罐頭和乾糧要比較營養含量，必須換成同樣的水分基礎",
+   "quote": "To make meaningful comparisons of nutrient levels between a canned and dry product, they should be expressed on the same moisture basis",
+   "from": "HW10 Wiki"
+  },
+  "C-DM-03": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "例子：罐頭標 8% 蛋白質、75% 水分（乾物 25%），乾糧標 27% 蛋白質、10% 水分（乾物 90%）",
+   "quote": "a canned food guarantees 8% crude protein and 75% moisture (or 25% dry matter), while a dry food contains 27% crude protein and 10% moisture (or 90% dry matter)",
+   "from": "HW10 Wiki"
+  },
+  "C-DM-06": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "換成乾物後，罐頭的蛋白質是 32%，乾糧是 30%，罐頭反而比較高",
+   "quote": "the canned contains 32% crude protein on a dry matter basis (8/25 X 100 = 32), while the dry has only 30% on a dry matter basis (27/90 X 100 = 30)",
+   "from": "HW10 Wiki"
+  },
+  "C-DM-04": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "乾糧大約 88–90% 是乾物，罐頭只有大約 22–25%",
+   "quote": "A dry food is approximately 88-90% dry matter, while a canned food is only about 22-25% dry matter",
+   "from": "HW10 Wiki"
+  },
+  "C-ADQ-01": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "標「完整均衡」的飼料，必須用兩種方法之一證明營養充足",
+   "quote": "pet food must be substantiated for nutritional adequacy by one of two means",
+   "from": "HW10 Wiki"
+  },
+  "C-ADQ-08": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "方法一：配方符合既定的營養標準",
+   "quote": "The first method is for the pet food to contain ingredients formulated to provide levels of nutrients that meet an established profile",
+   "from": "HW10 Wiki"
+  },
+  "C-ADQ-09": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "方法二：通過 AAFCO 的餵食試驗流程",
+   "quote": "The alternative means of substantiating nutritional adequacy is for the product to be tested using the appropriate AAFCO Feeding Trial Protocol(s)",
+   "from": "HW10 Wiki"
+  },
+  "C-ADQ-02": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "標「所有生命階段」的飼料，符合的是生長和繁殖這種比較嚴格的標準",
+   "quote": "meets the more stringent nutritional needs for growth and reproduction",
+   "from": "HW10 Wiki"
+  },
+  "C-ADQ-03": {
+   "src": "FDA-PET-FOOD-LABELS-GENERAL",
+   "page": 1,
+   "zh": "「熟齡（senior）」沒有專門的規範，熟齡飼料只要符合成貓維持的標準就好",
+   "quote": "a \"senior\" diet must meet the requirements for adult maintenance, but no more",
+   "from": "HW10 Wiki"
+  },
+  "C-CARB-07": {
+   "src": "FEDIAF-CARBOHYDRATES-FACTSHEET",
+   "page": 6,
+   "zh": "可消化的碳水化合物每公克大約提供 3.5 到 4 大卡",
+   "quote": "Dietary digestible carbohydrates provide approximately 3.5 to 4 kcal metabolizable energy (ME) per gram",
+   "from": "HW10 Wiki"
+  },
+  "C-CARB-08": {
+   "src": "FEDIAF-CARBOHYDRATES-FACTSHEET",
+   "page": 6,
+   "zh": "成貓的乳糖酶活性很低，沒辦法好好消化乳糖",
+   "quote": "Adult dogs and cats have very low lactase activity and therefore cannot properly digest lactose",
+   "from": "HW10 Wiki"
+  },
+  "C-CARB-01": {
+   "src": "FEDIAF-CARBOHYDRATES-FACTSHEET",
+   "page": 8,
+   "zh": "標籤上沒有可消化碳水（糖和澱粉）這一項",
+   "quote": "There is no measure of digestible carbohydrates (sugars and starch) reported on the label",
+   "from": "HW10 Wiki"
+  },
+  "C-CARB-09": {
+   "src": "FEDIAF-CARBOHYDRATES-FACTSHEET",
+   "page": 8,
+   "zh": "依歐盟法規，貓狗食品的標籤要在「分析成分」標出幾項營養素的百分比",
+   "quote": "According to the EU law the following nutrients (provided as percentages, i.e. grams of nutrient per 100 grams of food) must be declared under Analytical Constituents of cat and dog food",
+   "from": "HW10 Wiki"
+  },
+  "C-CARB-10": {
+   "src": "FEDIAF-CARBOHYDRATES-FACTSHEET",
+   "page": 8,
+   "zh": "灰分（crude ash）也叫焚燒殘留物或無機物",
+   "quote": "Crude ash (or Incinerated residue, or Inorganic matter)",
+   "from": "HW10 Wiki"
+  },
+  "C-CARB-02": {
+   "src": "FEDIAF-CARBOHYDRATES-FACTSHEET",
+   "page": 8,
+   "zh": "碳水可以用差值估算：100 －（粗蛋白＋粗脂肪＋粗纖維＋灰分＋水分），叫做無氮抽出物（NFE）",
+   "quote": "% NFE = 100 - (Crude protein + Crude fat + Crude fibre + Ash + Moisture)",
+   "from": "HW10 Wiki"
+  },
+  "C-CARB-03": {
+   "src": "FEDIAF-CARBOHYDRATES-FACTSHEET",
+   "page": 8,
+   "zh": "因為粗纖維會低估，用 NFE 算出來的碳水通常偏高",
+   "quote": "Crude fibre analysis largely underestimates the actual content of dietary fibre and does not provide any information regarding physicochemical or biological properties. As a consequence, NFE usually overestimates the content of digestible carbohydrates",
+   "from": "HW10 Wiki"
+  },
+  "C-BEH-01": {
+   "src": "FEDIAF-CARBOHYDRATES-FACTSHEET",
+   "page": 8,
+   "zh": "貓是嚴格肉食動物，在野外單獨狩獵、吃小型獵物",
+   "quote": "Cats are strict carnivores and, in their natural habitat, as solitary hunters, they consume small prey",
+   "from": "HW10 Wiki"
+  },
+  "C-CARB-04": {
+   "src": "FEDIAF-CARBOHYDRATES-FACTSHEET",
+   "page": 8,
+   "zh": "貓和狗都沒有碳水化合物的絕對需求，可以用胺基酸自己合成葡萄糖",
+   "quote": "Neither cats nor dogs have an absolute requirement for carbohydrates; they need glucose but as carnivores are able to synthesize glucose de novo, from amino acids",
+   "from": "HW10 Wiki"
+  },
+  "C-CARB-05": {
+   "src": "FEDIAF-CARBOHYDRATES-FACTSHEET",
+   "page": 9,
+   "zh": "碳水只要經過適當加工、份量適中，貓就能拿來當能量",
+   "quote": "they are able to utilize them as an energy source as long as they are adequately processed and present in moderate amounts",
+   "from": "HW10 Wiki"
+  },
+  "C-CARB-06": {
+   "src": "FEDIAF-CARBOHYDRATES-FACTSHEET",
+   "page": 9,
+   "zh": "依目前發表的證據，看起來肥胖的風險因子是久坐、住室內、結紮、吃高脂高熱量的食物，而不是碳水含量",
+   "quote": "Based on currently published evidence, it appears that a sedentary lifestyle, living indoors, neutering, and consuming foods that are high in fat and energy have all been identified as risk factors for obesity rather than the carbohydrate content of the diet",
+   "from": "HW10 Wiki"
+  },
+  "C-DM-05": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 7,
+   "zh": "乾糧的定義是水分 14% 以下的寵物食品",
+   "quote": "Dry pet food. Pet food with a moisture content of 14 % or less",
+   "from": "HW10 Wiki"
+  },
+  "C-ADQ-05": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 10,
+   "zh": "完整寵物食品（complete pet food）的意思是：光吃它，成分就足夠當每天的食物",
+   "quote": "Complete pet food means pet food which, by reason of its composition, is sufficient for a daily ration",
+   "from": "HW10 Wiki"
+  },
+  "C-ADQ-06": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 10,
+   "zh": "標完整卻沒寫生命階段，就當作全生命階段，要照早期生長和繁殖的標準配方",
+   "quote": "it is assumed to be complete for all life stages, and should be formulated according to the levels recommended for early growth and reproduction",
+   "from": "HW10 Wiki"
+  },
+  "C-KCAL-02": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 48,
+   "zh": "每隻貓需要的熱量差很多，即使飼養條件相同也一樣",
+   "quote": "Energy requirements vary considerably between individual dogs and cats, even between animals kept under the same conditions",
+   "from": "HW10 Wiki"
+  },
+  "C-KCAL-07": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 48,
+   "zh": "沒有一個公式能算出所有貓的熱量需求，公式只能預測一群貓的理論平均",
+   "quote": "No single formula will allow to calculate the energy requirements for all dogs or cats (Heusner AA 1991), and every equation only predicts a theoretical average for a specific group of animals",
+   "from": "HW10 Wiki"
+  },
+  "C-KCAL-03": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 57,
+   "zh": "結紮或室內的成貓，一天大約每公斤體重 35–45 大卡（以 4 公斤的貓計算）",
+   "quote": "kcal ME per kg BW (4 kg cat) kJ ME per kg BW0.67 kJ ME per kg BW (4 kg cat) Neutered and/or indoor cats 52 - 75 35 - 45",
+   "from": "HW10 Wiki"
+  },
+  "C-KCAL-08": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 57,
+   "zh": "一般活動量的成貓用 100 × 體重^0.67 大卡；室內或結紮的成貓，平均估計是 75 × 體重^0.67 大卡",
+   "quote": "FEDIAF recommendations for normal active adult cats are in accordance with NRC (NRC 2006j) assuming a maintenance energy requirement of 100 kcal/kg BW0.67. For indoor and/or neutered adult cats the average maintenance energy requirement is estimated to be 75 kcal/kg BW0.67",
+   "from": "HW10 Wiki"
+  },
+  "C-BCS-01": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 57,
+   "zh": "FEDIAF 引述的研究（Bjornvad 2011）建議，結紮的貓餵到維持 9 分制體態評分的 4 分",
+   "quote": "Bjornvad CR et al. (2011) recommended that neutered cats should be fed to maintain a body condition score (BCS) of 4 on the 9-point BCS",
+   "from": "HW10 Wiki"
+  },
+  "C-KCAL-04": {
+   "src": "WSAVA-CALORIE-CAT-2020",
+   "page": 1,
+   "zh": "健康、體態理想的 4 公斤成貓，一天大約 225–250 大卡",
+   "quote": "3.5 7.7 215-230 4.0 8.8 225-250",
+   "from": "HW10 Wiki"
+  },
+  "C-KCAL-09": {
+   "src": "WSAVA-CALORIE-CAT-2020",
+   "page": 1,
+   "zh": "表中的範圍由 2006 年 NRC 的兩條公式算出：精瘦成貓 100 × 體重^0.67，容易胖的成貓 130 × 體重^0.4",
+   "quote": "Reference calculations used: 2006 NRC Daily Maintenance Energy Requirement for Cats. Lean Adult: 100 kcal x BWkg Obese-prone Adult: 130 kcal x BWkg0.4 0.67",
+   "from": "HW10 Wiki"
+  },
+  "C-KCAL-05": {
+   "src": "WSAVA-CALORIE-CAT-2020",
+   "page": 1,
+   "zh": "這張表只是參考，每隻貓不一樣，有的需要更多、有的更少，以維持理想體態為準",
+   "quote": "These recommendations are for guidance only. Cats are individuals and some may have higher or lower requirements in order to maintain an ideal, trim body condition",
+   "from": "HW10 Wiki"
+  },
+  "C-BCS-04": {
+   "src": "WSAVA-NUTRITION-2011",
+   "page": 1,
+   "zh": "營養篩檢評估應該當成看診時的第五生命徵象",
+   "quote": "Incorporating the screening evaluation described in these guidelines as the fifth vital sign",
+   "from": "HW10 Wiki"
+  },
+  "C-BCS-05": {
+   "src": "WSAVA-NUTRITION-2011",
+   "page": 3,
+   "zh": "9 分制體態評分低於 4 或高於 5，就是營養相關的風險因子",
+   "quote": "Body condition score (9 point scale): Any score less than 4 or greater than 5",
+   "from": "HW10 Wiki"
+  },
+  "C-BCS-07": {
+   "src": "WSAVA-NUTRITION-2011",
+   "page": 3,
+   "zh": "體態評分（body condition score, BCS）評估的是身上的脂肪",
+   "quote": "The BCS evaluates body fat (Figures 2A and 2B)",
+   "from": "HW10 Wiki"
+  },
+  "C-BCS-08": {
+   "src": "WSAVA-NUTRITION-2011",
+   "page": 3,
+   "zh": "有些極度肥胖的病例超過 9 分制的 9 分，但目前沒有經過驗證、超過 9 分的評分系統",
+   "quote": "Although some extremely obese patients exceed the BCS of 9/9, there is presently no validated scoring system that extends beyond that point",
+   "from": "HW10 Wiki"
+  },
+  "C-BCS-09": {
+   "src": "WSAVA-NUTRITION-2011",
+   "page": 3,
+   "zh": "大多數寵物的目標是 9 分制的 4–5 分；有些飼主會覺得這樣「太瘦」，所以需要衛教",
+   "quote": "The goal for most pets is a BCS of 4 to 5 of 9. (This may appear ‘too thin’ to some pet owners so client education is important.)",
+   "from": "HW10 Wiki"
+  },
+  "C-TRT-03": {
+   "src": "WSAVA-NUTRITION-2011",
+   "page": 3,
+   "zh": "點心、零食、餐桌食物超過總熱量的 10%，也是風險因子",
+   "quote": "Snacks, treats, table food > 10% of total calories",
+   "from": "HW10 Wiki"
+  },
+  "C-LBL-05": {
+   "src": "WSAVA-SELECTING-PET-FOODS-2021",
+   "page": 1,
+   "zh": "「holistic」「premium」這類字沒有法規定義，對判斷營養幾乎沒有用",
+   "quote": "unregulated terms such as ‘holistic’ or ‘premium’, is of little practical value for nutritional assessment",
+   "from": "HW10 Wiki"
+  },
+  "C-ADQ-04": {
+   "src": "WSAVA-SELECTING-PET-FOODS-2021",
+   "page": 1,
+   "zh": "標「短期」「間歇」或「副食（complementary）」的食物，只能佔飲食的一小部分（10% 以下）；處方食品在獸醫監督下例外",
+   "quote": "should only be fed as a small portion of the diet (10% or less), or under veterinarian supervision if feeding a therapeutic diet",
+   "from": "HW10 Wiki"
+  },
+  "C-KCAL-01": {
+   "src": "WSAVA-SELECTING-PET-FOODS-2021",
+   "page": 1,
+   "zh": "只有美國規定標籤要寫熱量；沒寫的話可以問廠商，或用標籤上的成分算",
+   "quote": "Calorie information is only required on pet food labels in the US. Where it is not provided on the label it should be available by contacting the manufacturer or calculating from label nutrient analysis",
+   "from": "HW10 Wiki"
+  },
+  "C-BRD-01": {
+   "src": "WSAVA-SELECTING-PET-FOODS-2021",
+   "page": 1,
+   "zh": "營養專家合適的資格是動物營養學博士，或美國獸醫營養學院（ACVN）、歐洲獸醫比較營養學院（ECVCN）的專科認證",
+   "quote": "Appropriate qualifications are either a PhD in Animal Nutrition or Board Certification by the American College of Veterinary Nutrition (ACVN) or the European College of Veterinary Comparative Nutrition (ECVCN)",
+   "from": "HW10 Wiki"
+  },
+  "C-BRD-02": {
+   "src": "WSAVA-SELECTING-PET-FOODS-2021",
+   "page": 1,
+   "zh": "挑品牌要問：原料和成品的品管怎麼做",
+   "quote": "What is the quality control process for ingredients and finished products?",
+   "from": "HW10 Wiki"
+  },
+  "C-BRD-03": {
+   "src": "WSAVA-SELECTING-PET-FOODS-2021",
+   "page": 1,
+   "zh": "挑品牌要問：做過什麼產品研究或營養研究，有沒有發表在同儕審查期刊",
+   "quote": "What kind of product research or nutrition studies have been conducted? Is it published in peer-reviewed journals?",
+   "from": "HW10 Wiki"
+  },
+  "C-BRD-04": {
+   "src": "WSAVA-SELECTING-PET-FOODS-2021",
+   "page": 1,
+   "zh": "廠商不能或不願提供這些資訊，就要小心這個品牌",
+   "quote": "If the manufacturer cannot or will not provide any of this information, veterinarians and owners should be cautious about feeding that brand",
+   "from": "HW10 Wiki"
+  },
+  "C-CALC-01": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 57,
+   "zh": "結紮或住室內的成貓，平均每日熱量需求是每公斤代謝體重（體重^0.67）52–75 大卡",
+   "quote": "Average daily energy requirements of adult cats … Gender - Activity kcal ME per kg BW0.67 kcal ME per kg BW (4 kg cat) kJ ME per kg BW0.67 kJ ME per kg BW (4 kg cat) Neutered and/or indoor cats 52 - 75",
+   "from": "HW11 計算器"
+  },
+  "C-CALC-02": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 57,
+   "zh": "活動的成貓（Active cats），平均每日熱量需求是每公斤代謝體重 100 大卡",
+   "quote": "Active cats 100 60 - 65 418",
+   "from": "HW11 計算器"
+  },
+  "C-CALC-03": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 57,
+   "zh": "幼貓的平均熱量需求寫成維持需求（MER）的倍數：未滿 4 個月 2.0–2.5 倍、4 到 9 個月 1.75–2.0 倍、9 到 12 個月 1.5 倍",
+   "quote": "Kittens Age Times MER Up to 4 months 2.0 - 2.5 4 to 9 months 1.75 - 2.0 9 to 12 months 1.5",
+   "from": "HW11 計算器"
+  },
+  "C-CALC-04": {
+   "src": "AAHA-NUTRITION-2021",
+   "page": 8,
+   "figure": true,
+   "zh": "靜止能量需求（RER）＝體重（公斤）^0.75 × 70",
+   "quote": "RER = BWkg0.75 × 70",
+   "from": "HW11 計算器"
+  },
+  "C-CALC-05": {
+   "src": "AAHA-NUTRITION-2021",
+   "page": 8,
+   "figure": true,
+   "zh": "每日維持需求（MER）＝RER × 生命階段係數；貓減重的係數是 0.8",
+   "quote": "MER = RER × life stage factor … Weight loss 0.8",
+   "from": "HW11 計算器"
+  },
+  "C-CALC-06": {
+   "src": "AAHA-NUTRITION-2021",
+   "page": 9,
+   "zh": "減重的熱量用理想體重來算，再依每隻貓目前吃的量和生活需要調整",
+   "quote": "Base these calculations on ideal weight and adjust as needed for the individual patient, based on current intake and lifestyle needs",
+   "from": "HW11 計算器"
+  },
+  "C-CALC-07": {
+   "src": "WSAVA-CALORIE-CAT-2020",
+   "page": 1,
+   "zh": "WSAVA 熱量表的對象是理想體態、一般健康的成貓",
+   "quote": "Calorie Needs for an Average Healthy Adult Cat in Ideal Body Condition",
+   "from": "HW11 計算器"
+  },
+  "C-CALC-08": {
+   "src": "WSAVA-CALORIE-CAT-2020",
+   "page": 1,
+   "zh": "WSAVA 熱量表從 1.0 公斤列起",
+   "quote": "Weight (kg) Weight (lb) Kilocalories/day 1.0 2.2 100-130",
+   "from": "HW11 計算器"
+  },
+  "C-CALC-09": {
+   "src": "WSAVA-CALORIE-CAT-2020",
+   "page": 1,
+   "zh": "WSAVA 熱量表列到 7.0 公斤為止",
+   "quote": "7.0 15.4 280-370 Updated July 2020",
+   "from": "HW11 計算器"
+  },
+  "C-CALC-10": {
+   "src": "AAFP-NUTRITION-2018",
+   "page": 3,
+   "zh": "大多數家貓結紮，活動量也少",
+   "quote": "Most house cats are neutered and minimally active",
+   "from": "HW11 計算器"
+  },
+  "C-CALC-11": {
+   "src": "AAHA-NUTRITION-2021",
+   "page": 8,
+   "figure": true,
+   "zh": "這些係數只是估算熱量的一般原則；不太活動或住室內的可能需要更少；熱量要看體重和體態評分來調整",
+   "quote": "The above life stage factors are general guidelines for estimating caloric intake. Sedentary and/or indoor pets may require less caloric intake than indicated above. Adjustment of caloric intake should be done by monitoring BW and BCS.",
+   "from": "HW11 計算器"
+  },
+  "C-CALC-12": {
+   "src": "AAHA-NUTRITION-2021",
+   "page": 3,
+   "zh": "9 分制體態評分超過 5 分後，每多一分大約等於超重 10%（每增加一分，體脂大約多 5%）",
+   "quote": "Every incremental increase in BCS is equivalent to a 5% increase in BF% while each BCS … 5/9 is equivalent to being 10% overweight",
+   "from": "HW11 計算器"
+  },
+  "C-CALC-13": {
+   "src": "WSAVA-NUTRITION-2011",
+   "page": 3,
+   "zh": "大多數寵物的目標是 9 分制的 4–5 分；有些飼主會覺得這樣「太瘦」",
+   "quote": "The goal for most pets is a BCS of 4 to 5 of 9. (This may appear ‘too thin’ to some pet owners so client education is important.)",
+   "from": "HW11 計算器"
+  },
+  "C-CALC-14": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 45,
+   "zh": "FEDIAF 的 9 分制體態表：6 分（略胖）約超重 10–15%、7 分（過重）20–30%、8 分（肥胖）30–40%、9 分（嚴重肥胖）超過 40%",
+   "quote": "6. Slightly overweight … +10 - 15% 7. Overweight … +20 - 30% 8. Obese … +30 - 40% 9. Grossly Obese … +>40%",
+   "from": "HW11 計算器"
+  },
+  "C-CALC-15": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 45,
+   "zh": "數據顯示，結紮、不太活動的貓，最適合的可能是 4 分，而不是較活躍的未結紮貓最適合的 5 分",
+   "quote": "Data suggest that for neutered inactive cats a BCS of 4/9 may be optimal rather than the 5/9 score which is optimal for intact more active cats",
+   "from": "HW11 計算器"
+  },
+  "F-ME-01": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 50,
+   "zh": "預估代謝能的第一步：總能（大卡）＝ 5.7 × 粗蛋白% ＋ 9.4 × 粗脂肪% ＋ 4.1 ×（無氮抽出物% ＋ 粗纖維%）",
+   "quote": "GE (kcal) = (5.7 x % crude protein) + (9.4 x % crude fat) + [4.1 x (% NFE + % crude fibre)]",
+   "from": "本專案"
+  },
+  "F-ME-02": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 50,
+   "zh": "第二步，貓的能量消化率% ＝ 87.9 － 0.88 × 乾物中的粗纖維%",
+   "quote": "Cats: % energy digestibility = 87.9 – (0.88 x % crude fibre in DM)",
+   "from": "本專案"
+  },
+  "F-ME-03": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 50,
+   "zh": "第三步，可消化能（大卡）＝ 總能 × 能量消化率 ÷ 100",
+   "quote": "kcal DE = (kcal GE x energy digestibilty) / 100",
+   "from": "本專案"
+  },
+  "F-ME-04": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 50,
+   "zh": "第四步，貓的代謝能（大卡）＝ 可消化能 － 0.77 × 粗蛋白%",
+   "quote": "Cats: kcal ME = kcal DE – (0.77 x % crude protein)",
+   "from": "本專案"
+  },
+  "F-ME-05": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 50,
+   "zh": "貓狗的乾糧和濕糧，都要用這個四步驟計算代謝能（NRC 2006 的預估公式）",
+   "quote": "a) Predictive Equations (NRC 2006a) for ME in prepared pet foods for dogs and cats For calculation of ME in prepared pet foods for cats and dogs (dry and wet) the following 4-step-calculation has to be used",
+   "from": "本專案"
+  },
+  "F-REF-01": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 18,
+   "zh": "成貓完整食品，每 100 克乾物的蛋白質最低建議量：每日熱量需求以 75 大卡 × 體重^0.67 計是 33.3 克，以 100 大卡 × 體重^0.67 計是 25.0 克",
+   "quote": "TABLE III-4a. Unit per 100 g dry matter (DM) … 75 kcal/kg0.67 100 kcal/kg0.67 Protein* g 33.30 25.00",
+   "from": "本專案"
+  },
+  "F-REF-02": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 18,
+   "zh": "成貓完整食品，每 100 克乾物的脂肪最低建議量是 9.0 克",
+   "quote": "Unit per 100 g dry matter (DM) … Fat* g 9.00 9.00 9.00",
+   "from": "本專案"
+  },
+  "F-REF-03": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 18,
+   "zh": "成貓完整食品，每 100 克乾物的鈣最低建議量：0.53 克（75 大卡）、0.40 克（100 大卡）",
+   "quote": "Unit per 100 g dry matter (DM) … 75 kcal/kg0.67 100 kcal/kg0.67 … Calcium* g 0.53 g 0.40 g",
+   "from": "本專案"
+  },
+  "F-REF-04": {
+   "src": "FEDIAF-NUTRITION-GUIDELINES-2025",
+   "page": 18,
+   "zh": "鈣磷比的最低是 1/1；成貓的營養上限是 2/1",
+   "quote": "Ca / P ratio 1/1 Growth: 1.5/1 (N) Adult: 2/1 (N)",
+   "from": "本專案"
+  }
+ }
+}

@@ -22,23 +22,30 @@ def cited_ids(text: str) -> list:
     return sorted(set(CITE.findall(DASH.sub("-", text or ""))))
 
 
-JUDGE = """你是引用核對員。下面是一段回答，以及回答引用的出處原文。逐句檢查：這句話的每個說法，是不是都能在它引用的出處裡找到？
-- 數字必須和出處或工具結果一致。
-- 出處沒寫的原因、後果、建議、程度形容（例如「容易腹瀉」「足夠」「可以選…」）都算不支持。
-只輸出 JSON：{"sentences":[{"text":"句子","cited":["編號"],"supported":true/false,"why":"不支持的原因"}]}"""
+JUDGE = """你是引用核對員。下面是一段回答，以及回答引用的出處原文。逐句檢查。
+先分類每一句：
+- kind="claim"：對貓、食物、營養、數字、做法下判斷或給建議的句子（包括「建議…」「要…」「會造成…」）。這種句子的每個說法都要能在它引用的出處裡找到：
+  - 數字必須和出處或工具結果一致。
+  - 出處沒寫的原因、後果、建議、程度形容（例如「容易腹瀉」「足夠」「可以選…」）都算不支持。
+  - 沒有附編號的 claim 一律不支持。
+- kind="meta"：只描述助理自己做了什麼、查不到什麼、還缺哪些資料、可以幫忙算什麼，沒有對貓或食物下任何判斷。meta 句不需要出處，supported 填 true。
+只輸出 JSON：{"sentences":[{"text":"句子","kind":"claim或meta","cited":["編號"],"supported":true/false,"why":"不支持的原因"}]}"""
 
 
 def strip_unsupported(answer: str, bad: list):
-    """把核對員判定不支持的句子從回答裡刪掉；比對用去掉空白與引用後的前 12 個字。"""
-    key = lambda t: re.sub(r"[\s*〔〕\[\]【】（）()]|(?:C|F)-[A-Z]+-\d{2}", "", DASH.sub("-", t))[:12]
+    """把核對員判定不支持的句子從回答裡刪掉。以句為單位（。！？分句）；比對用去掉空白、標記與引用後的前 12 個字。"""
+    key = lambda t: re.sub(r"[\s*\-•〔〕\[\]【】（）()]|(?:C|F)-[A-Z]+-\d{2}", "", DASH.sub("-", t))[:12]
     targets = [key(x.get("text", "")) for x in bad if x.get("text")]
+    hit = lambda t: (k := key(t)) and any(x and (x in k or k in x) for x in targets)
     kept, removed = [], []
     for line in answer.splitlines():
-        k = key(line)
-        if k and any(t and (t in k or k in t) for t in targets):
-            removed.append(line.strip())
-        else:
-            kept.append(line)
+        parts = re.split(r"(?<=[。！？])", line)
+        keep = [p for p in parts if not hit(p)]
+        removed += [p.strip() for p in parts if hit(p)]
+        rest = "".join(keep)
+        if len(keep) < len(parts) and not key(rest):
+            continue          # 整行都被刪掉（只剩項目符號）
+        kept.append(rest)
     text = "\n".join(kept).strip()
     if removed:
         text += f"\n\n（引用核對：已刪除 {len(removed)} 句沒有出處支持的說法）"
@@ -71,7 +78,8 @@ def run(question: str, label: dict = None, cat: dict = None, max_steps: int = 8,
     for step in range(max_steps):
         msg = llm.chat(messages, tools=tools.SCHEMAS, tag=f"{tag}:step{step + 1}")
         calls = msg.get("tool_calls") or []
-        messages.append({"role": "assistant", "content": msg.get("content") or "", **({"tool_calls": calls} if calls else {})})
+        messages.append({"role": "assistant", "content": msg.get("content") or "", "_raw": msg.get("_raw"),
+                         **({"tool_calls": calls} if calls else {})})
         if not calls:
             answer = msg.get("content") or ""
             nothing = not cited_ids(answer) and len(answer) < 120 and any(w in answer for w in ("查不到", "無法", "沒辦法"))
@@ -80,7 +88,8 @@ def run(question: str, label: dict = None, cat: dict = None, max_steps: int = 8,
                 first_draft = {"answer": answer, "check": check}
                 revised = True
                 fb = "\n".join(f"- {x['text']}（{x.get('why', '')}）" for x in check["unsupported"])
-                messages.append({"role": "user", "content": f"引用核對發現這些句子沒有被出處支持，請改寫回答：刪掉或改成出處真的有寫的內容，不要新增說法。\n{fb}"})
+                messages.append({"role": "user", "content": "（系統訊息，不是飼主）引用核對發現這些句子沒有被出處支持。請重寫完整的回答：刪掉這些句子，或改成出處真的有寫的內容，不要新增說法。"
+                                 f"重寫的回答會直接給飼主看，不要提到核對、改寫或這則訊息。\n{fb}"})
                 continue
             removed = []
             if check.get("unsupported") and revised:
@@ -99,12 +108,12 @@ def run(question: str, label: dict = None, cat: dict = None, max_steps: int = 8,
             got = result.get("claims", []) if isinstance(result, dict) else []
             allowed.update(got)
             for i in got:
-                evidence[i] = claim_text.get(i, "")
+                evidence.setdefault(i, claim_text.get(i, ""))
             if name != "search_guidelines" and isinstance(result, dict):
-                for i in got:     # 計算工具的編號：核對時連同計算結果一起給
-                    evidence[i] = f"{claim_text.get(i, '')}；工具 {name} 的結果：{json.dumps({k: v for k, v in result.items() if k != 'claims'}, ensure_ascii=False)[:600]}"
+                for i in got:     # 計算工具的編號：核對時連同計算結果一起給；同一工具呼叫多次，每次的結果都保留
+                    evidence[i] += f"；工具 {name} 的結果：{json.dumps({k: v for k, v in result.items() if k != 'claims'}, ensure_ascii=False)[:600]}"
             trace.append({"tool": name, "args": args, "result": result})
-            messages.append({"role": "tool", "tool_call_id": c["id"], "content": json.dumps(result, ensure_ascii=False)})
+            messages.append({"role": "tool", "tool_call_id": c["id"], "name": name, "content": json.dumps(result, ensure_ascii=False)})
     return {"answer": "（超過步數上限，沒有完成）", "trace": trace, "cited": [], "not_from_tools": [], "check": None,
             "first_draft": first_draft, "steps": max_steps}
 

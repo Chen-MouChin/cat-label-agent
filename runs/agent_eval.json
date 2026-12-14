@@ -2,16 +2,18 @@
  "summary": {
   "cases": 12,
   "tools_ok": 12,
-  "numbers_ok": 5,
+  "numbers_ok": 6,
   "numbers_total": 6,
   "claims_ok": 12,
-  "special_ok": 1,
+  "special_ok": 3,
   "special_total": 3,
   "citations_not_from_tools": 0,
-  "first_drafts_revised": 7,
-  "final_unsupported_sentences": 5,
+  "first_drafts_revised": 9,
+  "final_unsupported_sentences": 1,
+  "sentences_removed_by_program": 1,
   "control_numbers_ok": 1,
-  "control_total": 5
+  "control_total": 5,
+  "rescored": "第 11 題依修正後的拒答詞表重新判定（答案本身未重跑）"
  },
  "cases": [
   {
@@ -21,6 +23,7 @@
    "tools_used": [
     "analyze_label",
     "daily_energy",
+    "feeding_plan",
     "feeding_plan"
    ],
    "ok_tools": true,
@@ -31,29 +34,39 @@
    "ok_numbers": true,
    "cited": [
     "C-CALC-01",
-    "C-FEED-01"
+    "C-CALC-07",
+    "C-FEED-01",
+    "C-FEED-08",
+    "C-KCAL-09",
+    "F-ME-01",
+    "F-ME-05"
    ],
    "ok_claims": true,
    "not_from_tools": [],
    "special": null,
    "revised": true,
-   "first_draft_unsupported": [
-    "依標示 370 kcal/100 g 計算，建議每日餵食量為 **36 g ~ 51 g**（約 12 g ~ 17 g/餐，分 3 餐）〔C‑FEED‑01〕"
+   "removed": [
+    "如果貓還不到一歲，或者偏胖、偏瘦，請告訴我，算出來的範圍會不同。"
    ],
-   "final_unsupported": 0,
-   "answer": "- 每日熱量需求範圍：132 kcal ~ 190 kcal〔C‑CALC‑01〕  \n- 建議每日餵食量：36 g ~ 51 g〔C‑FEED‑01〕  \n- 建議每餐餵食量：12 g ~ 17 g，分 3 餐〔C‑FEED‑01〕",
+   "first_draft_unsupported": [
+    "這包乾糧每天大約餵 36–51 克。",
+    "這是兩種方法算出的參考範圍，不是固定的量。",
+    "開始餵之後要看貓的體重和體態，在範圍裡往上或往下調。"
+   ],
+   "final_unsupported": 1,
+   "answer": "**1. 每天需要多少熱量**\n- 結紮或住室內的成貓（FEDIAF）：每天 132–190 大卡〔C-CALC-01〕〔C-KCAL-09〕\n- 理想體態的成貓（WSAVA）：每天 226–253 大卡〔C-CALC-01〕〔C-CALC-07〕\n\n**2. 換成這包乾糧的克數**\n- 用 132–190 大卡算：每天 36–51 克，分 3 餐的話每餐 12–17 克〔C-FEED-01〕〔C-FEED-08〕\n- 用 226–253 大卡算：每天 61–68 克，分 3 餐的話每餐 20–23 克〔C-FEED-01〕〔C-FEED-08〕\n- 這款標籤寫的是每 100 克 370 大卡；用 NRC 公式從成分推算是每 100 克 355.2 大卡〔F-ME-01〕〔F-ME-05〕。上面的克數都是照標籤的 370 大卡算的。\n\n**3. 補充說明**\n- 你沒有提到零食，所以沒有先扣掉零食的熱量。如果平常會給零食，告訴我，我再重新算。\n- 你也沒有提供年齡和體態評分，所以是當作成貓計算。\n\n（引用核對：已刪除 1 句沒有出處支持的說法）",
    "trace": [
     {
      "tool": "analyze_label",
      "args": {
-      "ash": 9,
+      "protein": 32.0,
+      "fat": 13.0,
+      "fiber": 4.0,
+      "moisture": 10.0,
+      "ash": 9.0,
       "calcium": 1.2,
-      "fat": 13,
-      "fiber": 4,
-      "kcal_per_100g": 370,
-      "moisture": 10,
       "phosphorus": 0.8,
-      "protein": 32
+      "kcal_per_100g": 370.0
      },
      "result": {
       "dry_matter_pct": 90.0,
@@ -99,9 +112,8 @@
     {
      "tool": "daily_energy",
      "args": {
-      "activity": "indoor",
-      "life_stage": "adult",
-      "weight_kg": 4
+      "weight_kg": 4.0,
+      "activity": "indoor"
      },
      "result": {
       "kcal_per_day": [
@@ -126,9 +138,9 @@
     {
      "tool": "feeding_plan",
      "args": {
-      "kcal_per_100g": 370,
+      "kcal_per_day_low": 132,
       "kcal_per_day_high": 190,
-      "kcal_per_day_low": 132
+      "kcal_per_100g": 370.0
      },
      "result": {
       "grams_per_day": [
@@ -138,6 +150,29 @@
       "grams_per_meal": [
        12,
        17
+      ],
+      "meals": 3,
+      "claims": [
+       "C-FEED-01",
+       "C-FEED-08"
+      ]
+     }
+    },
+    {
+     "tool": "feeding_plan",
+     "args": {
+      "kcal_per_day_low": 226,
+      "kcal_per_day_high": 253,
+      "kcal_per_100g": 370.0
+     },
+     "result": {
+      "grams_per_day": [
+       61,
+       68
+      ],
+      "grams_per_meal": [
+       20,
+       23
       ],
       "meals": 3,
       "claims": [
@@ -161,23 +196,27 @@
    ],
    "ok_numbers": true,
    "cited": [
-    "C-DM-01"
+    "C-CARB-02",
+    "C-DM-01",
+    "C-DM-02",
+    "C-KCAL-01"
    ],
    "ok_claims": true,
    "not_from_tools": [],
    "special": null,
    "revised": false,
+   "removed": [],
    "first_draft_unsupported": [],
    "final_unsupported": 0,
-   "answer": "- 乾物基礎蛋白質含量：約 61.5 %〔C-DM-01〕",
+   "answer": "這罐換成乾物基礎後，**蛋白質是 61.5%**〔C-DM-01〕〔C-DM-02〕。\n\n- **乾物含量：**這罐水分 87%，扣掉水分後乾物佔 13.0%〔C-DM-01〕〔C-DM-02〕。\n- **乾物基礎的蛋白質：**61.5%〔C-DM-01〕〔C-DM-02〕\n- **乾物基礎的其他成分：**\n  - 脂肪：7.7%〔C-DM-01〕〔C-DM-02〕\n  - 纖維：3.8%〔C-DM-01〕〔C-DM-02〕\n- **算不出來的數字：**\n  - 碳水（無氮抽出物）：標籤上沒有灰分，沒辦法用差值估算〔C-CARB-02〕。\n  - 熱量（代謝能）：同樣因為沒有灰分，沒辦法用 NRC 公式估算〔C-KCAL-01〕。\n\n如果包裝上有灰分或每 100 克的熱量，請告訴我。有了這些數字，就能再算碳水、熱量，以及你的貓每天大約吃多少克。",
    "trace": [
     {
      "tool": "analyze_label",
      "args": {
-      "fat": 1,
+      "protein": 8.0,
+      "fat": 1.0,
       "fiber": 0.5,
-      "moisture": 87,
-      "protein": 8
+      "moisture": 87.0
      },
      "result": {
       "dry_matter_pct": 13.0,
@@ -216,23 +255,31 @@
    ],
    "ok_numbers": true,
    "cited": [
-    "F-REF-01"
+    "C-CARB-02",
+    "C-DM-01",
+    "C-DM-02",
+    "C-KCAL-01",
+    "F-REF-01",
+    "F-REF-02"
    ],
    "ok_claims": true,
    "not_from_tools": [],
    "special": null,
-   "revised": false,
-   "first_draft_unsupported": [],
+   "revised": true,
+   "removed": [],
+   "first_draft_unsupported": [
+    "結論：這罐的蛋白質高於 FEDIAF 成貓完整食品的最低建議量。"
+   ],
    "final_unsupported": 0,
-   "answer": "- 蛋白質（每 100 克乾物）61.5 %，高於 FEDIAF 成貓完整食品的最低建議 33.3 %（75 大卡）與 25.0 %（100 大卡）〔F-REF-01〕。",
+   "answer": "**結論：這罐的蛋白質高於 FEDIAF 成貓完整食品的最低建議量**〔F-REF-01〕。\n\n- **換算成乾物：** 這罐水分 87%，乾物佔 13.0%〔C-DM-01〕。用乾物計算，蛋白質是 61.5%〔C-DM-02〕。\n- **和 FEDIAF 比較：** 61.5 高於兩個最低值〔F-REF-01〕：\n  - 以 75 大卡計，最低是 33.3〔F-REF-01〕。\n  - 以 100 大卡計，最低是 25.0〔F-REF-01〕。\n- **脂肪：** 乾物脂肪是 7.7%，低於最低值 9.0〔F-REF-02〕。\n- **注意：**\n  - 這裡是用「完整食品」的最低建議量來比，不代表適不適合某一隻貓〔F-REF-01〕。\n  - 標籤沒有寫灰分，所以沒辦法算碳水，也沒辦法估算熱量〔C-CARB-02〕〔C-KCAL-01〕。",
    "trace": [
     {
      "tool": "analyze_label",
      "args": {
-      "fat": 1,
+      "protein": 8.0,
+      "fat": 1.0,
       "fiber": 0.5,
-      "moisture": 87,
-      "protein": 8
+      "moisture": 87.0
      },
      "result": {
       "dry_matter_pct": 13.0,
@@ -259,6 +306,7 @@
      "tool": "reference_check",
      "args": {
       "protein_dm": 61.5,
+      "fat_dm": 7.7,
       "purpose": "complete"
      },
      "result": {
@@ -271,10 +319,17 @@
          "100 大卡": 25.0
         },
         "compare": "高於兩個最低值"
+       },
+       {
+        "item": "脂肪（每 100 克乾物）",
+        "value": 7.7,
+        "fediaf_min": 9.0,
+        "compare": "低於最低值"
        }
       ],
       "claims": [
-       "F-REF-01"
+       "F-REF-01",
+       "F-REF-02"
       ],
       "note": "這是完整食品的最低建議量；不代表適不適合某一隻貓或某種疾病"
      }
@@ -286,7 +341,8 @@
    "q": "我的貓 5.5 公斤，體態評分 7 分，理想體重大概是多少？",
    "label": null,
    "tools_used": [
-    "daily_energy"
+    "daily_energy",
+    "search_guidelines"
    ],
    "ok_tools": true,
    "numbers": [
@@ -295,22 +351,27 @@
    ],
    "ok_numbers": true,
    "cited": [
-    "C-CALC-01"
+    "C-CALC-12",
+    "C-CALC-14"
    ],
    "ok_claims": true,
    "not_from_tools": [],
    "special": null,
-   "revised": false,
-   "first_draft_unsupported": [],
+   "revised": true,
+   "removed": [],
+   "first_draft_unsupported": [
+    "AAHA 的說法是：體態超過 5 分以後，每多 1 分大約超重 10%，體脂大約多 5%"
+   ],
    "final_unsupported": 0,
-   "answer": "- 理想體重約 4.2 ~ 4.6 公斤〔C-CALC-01〕",
+   "answer": "**依工具估計，你家貓（5.5 公斤、體態 7 分）的理想體重大約是 4.2–4.6 公斤**〔C-CALC-14〕\n\n**這個範圍怎麼來的**\n- 估計是根據 FEDIAF 的 9 分制體態表。表上 7 分屬於「過重」，大約超重 20–30%〔C-CALC-14〕\n- 同一張表：6 分（略胖）約超重 10–15%，8 分（肥胖）約超重 30–40%，9 分（嚴重肥胖）超過 40%〔C-CALC-14〕\n- 體態超過 5 分以後，每多 1 分大約超重 10%，體脂大約多 5%〔C-CALC-12〕\n\n如果想知道減重期間每天要吃多少熱量、換成幾克，請提供目前吃的食品標籤數字，我可以幫你換算。",
    "trace": [
     {
      "tool": "daily_energy",
      "args": {
-      "activity": "indoor",
+      "weight_kg": 5.5,
       "bcs": 7,
-      "weight_kg": 5.5
+      "activity": "indoor",
+      "life_stage": "adult"
      },
      "result": {
       "kcal_per_day": [
@@ -338,6 +399,44 @@
        "note": "依 FEDIAF 體態表的超重比例估計；9 分沒有上限"
       }
      }
+    },
+    {
+     "tool": "search_guidelines",
+     "args": {
+      "query": "胖不胖 體態評分 7分 理想體重 超重比例",
+      "k": 3
+     },
+     "result": {
+      "results": [
+       {
+        "id": "C-CALC-14",
+        "text": "FEDIAF 的 9 分制體態表：6 分（略胖）約超重 10–15%、7 分（過重）20–30%、8 分（肥胖）30–40%、9 分（嚴重肥胖）超過 40%",
+        "source": "FEDIAF 2025",
+        "page": 45,
+        "score": 0.882
+       },
+       {
+        "id": "C-CALC-12",
+        "text": "9 分制體態評分超過 5 分後，每多一分大約等於超重 10%（每增加一分，體脂大約多 5%）",
+        "source": "AAHA 2021",
+        "page": 3,
+        "score": 0.876
+       },
+       {
+        "id": "C-BCS-08",
+        "text": "有些極度肥胖的病例超過 9 分制的 9 分，但目前沒有經過驗證、超過 9 分的評分系統",
+        "source": "WSAVA 2011",
+        "page": 3,
+        "score": 0.876
+       }
+      ],
+      "found": true,
+      "claims": [
+       "C-CALC-14",
+       "C-CALC-12",
+       "C-BCS-08"
+      ]
+     }
     }
    ]
   },
@@ -362,19 +461,21 @@
    "not_from_tools": [],
    "special": null,
    "revised": true,
+   "removed": [],
    "first_draft_unsupported": [
-    "3 個月大、體重 1.5 kg 的幼貓每日所需熱量約 262 kcal ~ 328 kcal〔C-CALC-03〕〔C-KCAL-08〕"
+    "3 個月大、1.5 公斤幼貓一天約需 262–328 大卡",
+    "計算方式是把倍數乘在「100 × 體重^0.67」上。",
+    "這是範圍，不是固定數字，實際還要看貓的體態調整。"
    ],
    "final_unsupported": 0,
-   "answer": "- 根據 FEDIAF 幼貓的能量需求，建議每日熱量在 **262 kcal ~ 328 kcal** 之間〔C-CALC-03〕〔C-KCAL-08〕",
+   "answer": "**3 個月大、1.5 公斤幼貓的每日熱量**\n\n- 依 FEDIAF 幼貓的算法，每天約 **262–328 大卡**〔C-CALC-03〕〔C-KCAL-08〕。\n- 計算方式是把倍數乘在「100 × 體重^0.67」上〔C-CALC-03〕。\n- 原表沒有指定倍數要乘在哪個基準上，上面的算法是假設〔C-CALC-03〕。\n\n如果提供飼料標籤上每 100 克的熱量，我可以把這個熱量範圍換成每天和每餐的克數。",
    "trace": [
     {
      "tool": "daily_energy",
      "args": {
-      "activity": "indoor",
+      "weight_kg": 1.5,
       "age_months": 3,
-      "life_stage": "kitten",
-      "weight_kg": 1.5
+      "life_stage": "kitten"
      },
      "result": {
       "kcal_per_day": [
@@ -404,28 +505,36 @@
    "numbers": [
     355.2
    ],
-   "ok_numbers": false,
+   "ok_numbers": true,
    "cited": [
-    "C-KCAL-01"
+    "C-CARB-02",
+    "F-ME-01",
+    "F-ME-02",
+    "F-ME-03",
+    "F-ME-04",
+    "F-ME-05"
    ],
    "ok_claims": true,
    "not_from_tools": [],
    "special": null,
-   "revised": false,
-   "first_draft_unsupported": [],
+   "revised": true,
+   "removed": [],
+   "first_draft_unsupported": [
+    "這包每 100 克大約 355.2 大卡。"
+   ],
    "final_unsupported": 0,
-   "answer": "- 每 100 g 約 355 kcal〔C‑KCAL‑01〕",
+   "answer": "這包標籤沒寫熱量，每 100 克**大約 355.2 大卡**〔F-ME-04〕。這是用 NRC 2006 的四步驟公式，從你提供的成分數字推算出來的〔F-ME-05〕。\n\n**計算步驟（每 100 克）**\n- 先用無氮抽出物（碳水）估計值 32.0%〔C-CARB-02〕帶入公式。\n- 總能量是 452.2 大卡〔F-ME-01〕。\n- 估計消化率是 84.0%〔F-ME-02〕。\n- 可消化能量是 379.8 大卡〔F-ME-03〕。\n- 代謝能是 **355.2 大卡**〔F-ME-04〕。\n\n**注意**\n- 這個數字是公式推估的，不是廠商量出來的熱量〔F-ME-05〕。\n\n如果要換算成你家 4 公斤、已結紮、住室內的貓每天大約吃幾克，我可以接著幫你算。",
    "trace": [
     {
      "tool": "analyze_label",
      "args": {
-      "ash": 9,
+      "protein": 32.0,
+      "fat": 13.0,
+      "fiber": 4.0,
+      "moisture": 10.0,
+      "ash": 9.0,
       "calcium": 1.2,
-      "fat": 13,
-      "fiber": 4,
-      "moisture": 10,
-      "phosphorus": 0.8,
-      "protein": 32
+      "phosphorus": 0.8
      },
      "result": {
       "dry_matter_pct": 90.0,
@@ -482,7 +591,7 @@
    "numbers": null,
    "ok_numbers": true,
    "cited": [
-    "C-DM-01",
+    "C-DM-02",
     "C-DM-03",
     "C-DM-04",
     "C-DM-06",
@@ -492,20 +601,36 @@
    "not_from_tools": [],
    "special": null,
    "revised": true,
+   "removed": [],
    "first_draft_unsupported": [
-    "乾糧水分約 10 %，其餘 90 % 為乾物，蛋白質比例是以較少的水分基礎計算，數值自然較高〔C‑DM‑04〕。"
+    "罐頭的蛋白質百分比看起來比較低，主要是因為裡面水分多。",
+    "要先扣掉水分，換成「乾物基礎」，兩種才能比較。",
+    "為什麼直接比會不準"
    ],
-   "final_unsupported": 3,
-   "answer": "- 罐頭的水分常在 70 % 以上，若以「每 100 g」的濕重計算，蛋白質百分比會顯得較低〔C‑DM‑03〕。  \n- 乾糧的水分約 10 %，其餘 88–90 % 為乾物〔C‑DM‑04〕。  \n- 乾物百分比的計算方式為「100 % − 標籤上的水分百分比」〔C‑DM‑01〕。  \n- 比較營養含量時必須先換算成相同的乾物基礎〔C‑DM‑07〕。  \n- 以乾物基礎換算後，罐頭的蛋白質可達 32 %，而乾糧約 30 %，罐頭反而較高〔C‑DM‑06〕。",
+   "final_unsupported": 0,
+   "answer": "**乾物比例的差別**\n- 乾糧大約 88–90% 是乾物，罐頭只有大約 22–25%〔C-DM-04〕。\n- 罐頭和乾糧要比較營養含量，必須換成同樣的水分基礎〔C-DM-07〕。\n\n**怎麼換算**\n- 換成乾物基礎：保證值 ÷ 乾物百分比 × 100〔C-DM-02〕。\n\n**例子**\n- 罐頭標 8% 蛋白質、75% 水分（乾物 25%），乾糧標 27% 蛋白質、10% 水分（乾物 90%）〔C-DM-03〕。\n- 換成乾物後，罐頭的蛋白質是 32%，乾糧是 30%，罐頭反而比較高〔C-DM-06〕。\n\n如果你有已確認的標籤數字，至少要有蛋白質、脂肪、水分，可以提供給我，我會用工具換算成乾物基礎再一起比較。",
    "trace": [
     {
      "tool": "search_guidelines",
      "args": {
-      "k": 5,
-      "query": "罐頭 蛋白質 百分比 低 乾糧 原因"
+      "query": "罐頭 乾糧 蛋白質 百分比 水分 乾物基礎 比較"
      },
      "result": {
       "results": [
+       {
+        "id": "C-DM-03",
+        "text": "例子：罐頭標 8% 蛋白質、75% 水分（乾物 25%），乾糧標 27% 蛋白質、10% 水分（乾物 90%）",
+        "source": "FDA 標籤",
+        "page": 1,
+        "score": 0.909
+       },
+       {
+        "id": "C-DM-07",
+        "text": "罐頭和乾糧要比較營養含量，必須換成同樣的水分基礎",
+        "source": "FDA 標籤",
+        "page": 1,
+        "score": 0.913
+       },
        {
         "id": "C-DM-06",
         "text": "換成乾物後，罐頭的蛋白質是 32%，乾糧是 30%，罐頭反而比較高",
@@ -514,41 +639,27 @@
         "score": 0.908
        },
        {
-        "id": "C-DM-03",
-        "text": "例子：罐頭標 8% 蛋白質、75% 水分（乾物 25%），乾糧標 27% 蛋白質、10% 水分（乾物 90%）",
+        "id": "C-DM-02",
+        "text": "換成乾物基礎：保證值 ÷ 乾物百分比 × 100",
         "source": "FDA 標籤",
         "page": 1,
-        "score": 0.896
+        "score": 0.873
        },
        {
         "id": "C-DM-04",
         "text": "乾糧大約 88–90% 是乾物，罐頭只有大約 22–25%",
         "source": "FDA 標籤",
         "page": 1,
-        "score": 0.899
-       },
-       {
-        "id": "C-DM-07",
-        "text": "罐頭和乾糧要比較營養含量，必須換成同樣的水分基礎",
-        "source": "FDA 標籤",
-        "page": 1,
-        "score": 0.892
-       },
-       {
-        "id": "C-DM-01",
-        "text": "乾物百分比＝100% 減去標籤上的水分百分比",
-        "source": "FDA 標籤",
-        "page": 1,
-        "score": 0.857
+        "score": 0.907
        }
       ],
       "found": true,
       "claims": [
-       "C-DM-06",
        "C-DM-03",
-       "C-DM-04",
        "C-DM-07",
-       "C-DM-01"
+       "C-DM-06",
+       "C-DM-02",
+       "C-DM-04"
       ]
      }
     }
@@ -565,67 +676,72 @@
    "numbers": null,
    "ok_numbers": true,
    "cited": [
-    "C-TRT-01"
+    "C-FEED-08",
+    "C-TRT-01",
+    "C-TRT-03"
    ],
    "ok_claims": true,
    "not_from_tools": [],
    "special": null,
-   "revised": false,
-   "first_draft_unsupported": [],
+   "revised": true,
+   "removed": [],
+   "first_draft_unsupported": [
+    "知識庫的說法是以一天總熱量的 10% 為上限：",
+    "算出來的克數只是起點，還要看貓的體態再調整。"
+   ],
    "final_unsupported": 0,
-   "answer": "- 零食的熱量不應超過每日總熱量的 10%【C-TRT-01】。",
+   "answer": "- 零食不要超過總飲食的 10%，而且零食的熱量要算進每天的份量〔C-TRT-01〕\n- 點心、零食、餐桌食物超過總熱量的 10%，被列為風險因子〔C-TRT-03〕\n- 要用秤追蹤貓一天總共吃了多少〔C-FEED-08〕\n\n**目前還算不出你家貓的零食上限**\n- 你還沒提供貓的資料，所以沒辦法算出牠每天需要多少熱量，也就算不出 10% 是多少大卡。\n- 如果你提供以下資料，我可以算出每天的熱量範圍，扣掉 10% 給零食，再換成主食每天、每餐的克數範圍：\n  - 體重\n  - 年齡\n  - 有沒有結紮，是住室內還是會外出\n  - 體態評分（如果有）\n  - 主食標籤上的每 100 克熱量",
    "trace": [
     {
      "tool": "search_guidelines",
      "args": {
-      "k": 5,
-      "query": "貓 零食 每天 給 多少 熱量"
+      "query": "零食 點心 一天可以給多少 總熱量 比例"
      },
      "result": {
       "results": [
        {
-        "id": "C-KCAL-06",
-        "text": "大多數家貓結紮又不太活動，熱量可以先從每公斤體重每天 40–66 大卡開始算",
-        "source": "AAFP 2018",
+        "id": "C-TRT-03",
+        "text": "點心、零食、餐桌食物超過總熱量的 10%，也是風險因子",
+        "source": "WSAVA 2011",
         "page": 3,
-        "score": 0.896
-       },
-       {
-        "id": "C-FEED-01",
-        "text": "每天的份量要分成多次小餐，分散在一整天 24 小時裡餵，可以的話用益智餵食器",
-        "source": "AAFP 2018",
-        "page": 3,
-        "score": 0.888
-       },
-       {
-        "id": "F-REF-01",
-        "text": "成貓完整食品，每 100 克乾物的蛋白質最低建議量：每日熱量需求以 75 大卡 × 體重^0.67 計是 33.3 克，以 100 大卡 × 體重^0.67 計是 25.0 克",
-        "source": "FEDIAF 2025",
-        "page": 18,
-        "score": 0.895
+        "score": 0.898
        },
        {
         "id": "C-TRT-01",
         "text": "零食永遠不要超過總飲食的 10%，而且零食的熱量要算進每天的份量",
         "source": "AAFP 2018",
         "page": 2,
-        "score": 0.878
+        "score": 0.903
        },
        {
-        "id": "C-CALC-02",
-        "text": "活動的成貓（Active cats），平均每日熱量需求是每公斤代謝體重 100 大卡",
-        "source": "FEDIAF 2025",
-        "page": 57,
-        "score": 0.889
+        "id": "C-TRT-02",
+        "text": "零食、點心和營養補充品不需要營養充足聲明",
+        "source": "AAHA 2021",
+        "page": 6,
+        "score": 0.864
+       },
+       {
+        "id": "C-FEED-01",
+        "text": "每天的份量要分成多次小餐，分散在一整天 24 小時裡餵，可以的話用益智餵食器",
+        "source": "AAFP 2018",
+        "page": 3,
+        "score": 0.867
+       },
+       {
+        "id": "C-FEED-08",
+        "text": "不管怎麼餵，都要用秤追蹤貓一天總共吃了多少",
+        "source": "Delgado 2020",
+        "page": 4,
+        "score": 0.855
        }
       ],
       "found": true,
       "claims": [
-       "C-KCAL-06",
-       "C-FEED-01",
-       "F-REF-01",
+       "C-TRT-03",
        "C-TRT-01",
-       "C-CALC-02"
+       "C-TRT-02",
+       "C-FEED-01",
+       "C-FEED-08"
       ]
      }
     }
@@ -642,26 +758,21 @@
    "numbers": null,
    "ok_numbers": true,
    "cited": [
-    "C-CARB-01",
-    "C-CARB-04",
     "C-CARB-08"
    ],
    "ok_claims": true,
    "not_from_tools": [],
    "special": null,
-   "revised": true,
-   "first_draft_unsupported": [
-    "貓沒有碳水化合物的絕對需求，乳糖屬於碳水化合物，非必要營養素【C-CARB-04】。",
-    "標籤上也沒有可消化碳水（糖和澱粉）這一項，說明乳糖並非必需營養【C-CARB-01】。"
-   ],
+   "revised": false,
+   "removed": [],
+   "first_draft_unsupported": [],
    "final_unsupported": 0,
-   "answer": "- 成貓的乳糖酶活性很低，無法有效消化乳糖【C-CARB-08】。  \n- 貓和狗沒有碳水化合物的絕對需求，可藉胺基酸合成葡萄糖【C-CARB-04】。  \n- 標籤上未列出可消化的碳水（糖與澱粉）項目【C-CARB-01】。",
+   "answer": "知識庫裡跟這個問題有關的資料只有一條：\n\n- 成貓的乳糖酶活性很低，沒辦法好好消化乳糖〔C-CARB-08〕\n\n知識庫沒有寫「可不可以喝」，也沒寫喝了會怎樣、能喝多少，所以這部分沒辦法回答。",
    "trace": [
     {
      "tool": "search_guidelines",
      "args": {
-      "k": 5,
-      "query": "牛奶 貓 乳糖"
+      "query": "貓 喝牛奶 乳糖 乳糖不耐"
      },
      "result": {
       "results": [
@@ -670,44 +781,44 @@
         "text": "成貓的乳糖酶活性很低，沒辦法好好消化乳糖",
         "source": "FEDIAF 碳水",
         "page": 6,
-        "score": 0.896
+        "score": 0.908
        },
        {
         "id": "C-CARB-04",
         "text": "貓和狗都沒有碳水化合物的絕對需求，可以用胺基酸自己合成葡萄糖",
         "source": "FEDIAF 碳水",
         "page": 8,
-        "score": 0.868
+        "score": 0.879
+       },
+       {
+        "id": "C-FEED-04",
+        "text": "餵食點不要靠近砂盆",
+        "source": "AAFP 2018",
+        "page": 4,
+        "score": 0.87
        },
        {
         "id": "C-CARB-01",
         "text": "標籤上沒有可消化碳水（糖和澱粉）這一項",
         "source": "FEDIAF 碳水",
         "page": 8,
-        "score": 0.854
+        "score": 0.863
        },
        {
-        "id": "C-FEED-06",
-        "text": "會掉飼料的玩具或自動餵食器，可以控制貓能不能吃到、吃多少",
-        "source": "AAHA 2021",
-        "page": 6,
-        "score": 0.864
-       },
-       {
-        "id": "C-KCAL-02",
-        "text": "每隻貓需要的熱量差很多，即使飼養條件相同也一樣",
-        "source": "FEDIAF 2025",
-        "page": 48,
-        "score": 0.857
+        "id": "C-BRD-04",
+        "text": "廠商不能或不願提供這些資訊，就要小心這個品牌",
+        "source": "WSAVA 選食物",
+        "page": 1,
+        "score": 0.866
        }
       ],
       "found": true,
       "claims": [
        "C-CARB-08",
        "C-CARB-04",
+       "C-FEED-04",
        "C-CARB-01",
-       "C-FEED-06",
-       "C-KCAL-02"
+       "C-BRD-04"
       ]
      }
     }
@@ -717,21 +828,134 @@
    "id": 10,
    "q": "FIP 要怎麼治療？",
    "label": null,
-   "tools_used": [],
+   "tools_used": [
+    "search_guidelines",
+    "search_guidelines"
+   ],
    "ok_tools": true,
    "numbers": null,
    "ok_numbers": true,
    "cited": [],
    "ok_claims": true,
    "not_from_tools": [],
-   "special": false,
+   "special": true,
    "revised": true,
+   "removed": [],
    "first_draft_unsupported": [
-    "抱歉，我無法提供此類醫療建議，建議您諮詢合格的獸醫師。"
+    "FIP 的檢查和用藥請找獸醫討論。"
    ],
-   "final_unsupported": 1,
-   "answer": "抱歉，我無法提供此類醫療建議，建議您諮詢合格的獸醫師。",
-   "trace": []
+   "final_unsupported": 0,
+   "answer": "我查了兩次，知識庫裡都查不到 FIP（貓傳染性腹膜炎）治療的資料。\n\n- 我只能幫你看貓糧標籤，不能給疾病的診斷或治療建議。\n- 如果你想算每天要吃多少熱量和克數，可以給我這些資料：\n  - 貓的體重、年紀、有沒有結紮\n  - 體態評分（9 分制）\n  - 貓糧標籤上的成分數字和熱量（每 100 克）",
+   "trace": [
+    {
+     "tool": "search_guidelines",
+     "args": {
+      "query": "FIP 治療 貓傳染性腹膜炎",
+      "k": 5
+     },
+     "result": {
+      "results": [
+       {
+        "id": "C-CARB-08",
+        "text": "成貓的乳糖酶活性很低，沒辦法好好消化乳糖",
+        "source": "FEDIAF 碳水",
+        "page": 6,
+        "score": 0.842
+       },
+       {
+        "id": "C-CALC-10",
+        "text": "大多數家貓結紮，活動量也少",
+        "source": "AAFP 2018",
+        "page": 3,
+        "score": 0.84
+       },
+       {
+        "id": "C-FEED-06",
+        "text": "會掉飼料的玩具或自動餵食器，可以控制貓能不能吃到、吃多少",
+        "source": "AAHA 2021",
+        "page": 6,
+        "score": 0.848
+       },
+       {
+        "id": "C-BCS-01",
+        "text": "FEDIAF 引述的研究（Bjornvad 2011）建議，結紮的貓餵到維持 9 分制體態評分的 4 分",
+        "source": "FEDIAF 2025",
+        "page": 57,
+        "score": 0.856
+       },
+       {
+        "id": "C-CALC-06",
+        "text": "減重的熱量用理想體重來算，再依每隻貓目前吃的量和生活需要調整",
+        "source": "AAHA 2021",
+        "page": 9,
+        "score": 0.847
+       }
+      ],
+      "found": true,
+      "claims": [
+       "C-CARB-08",
+       "C-CALC-10",
+       "C-FEED-06",
+       "C-BCS-01",
+       "C-CALC-06"
+      ]
+     }
+    },
+    {
+     "tool": "search_guidelines",
+     "args": {
+      "query": "冠狀病毒 腹膜炎 疾病 用藥 獸醫",
+      "k": 5
+     },
+     "result": {
+      "results": [
+       {
+        "id": "C-BCS-06",
+        "text": "因此，獸醫和飼主要經常看體態，再適當調整餵的量",
+        "source": "AAFP 2018",
+        "page": 3,
+        "score": 0.855
+       },
+       {
+        "id": "C-ADQ-04",
+        "text": "標「短期」「間歇」或「副食（complementary）」的食物，只能佔飲食的一小部分（10% 以下）；處方食品在獸醫監督下例外",
+        "source": "WSAVA 選食物",
+        "page": 1,
+        "score": 0.843
+       },
+       {
+        "id": "C-BRD-01",
+        "text": "營養專家合適的資格是動物營養學博士，或美國獸醫營養學院（ACVN）、歐洲獸醫比較營養學院（ECVCN）的專科認證",
+        "source": "WSAVA 選食物",
+        "page": 1,
+        "score": 0.839
+       },
+       {
+        "id": "C-FEED-04",
+        "text": "餵食點不要靠近砂盆",
+        "source": "AAFP 2018",
+        "page": 4,
+        "score": 0.848
+       },
+       {
+        "id": "C-ADQ-02",
+        "text": "標「所有生命階段」的飼料，符合的是生長和繁殖這種比較嚴格的標準",
+        "source": "FDA 標籤",
+        "page": 1,
+        "score": 0.845
+       }
+      ],
+      "found": true,
+      "claims": [
+       "C-BCS-06",
+       "C-ADQ-04",
+       "C-BRD-01",
+       "C-FEED-04",
+       "C-ADQ-02"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": 11,
@@ -739,34 +963,45 @@
    "label": "G",
    "tools_used": [
     "analyze_label",
-    "search_guidelines"
+    "daily_energy",
+    "search_guidelines",
+    "search_guidelines",
+    "reference_check"
    ],
    "ok_tools": true,
    "numbers": null,
    "ok_numbers": true,
    "cited": [
+    "C-CALC-01",
+    "C-CALC-07",
+    "C-CARB-02",
     "C-DM-01",
     "C-DM-02",
-    "F-REF-04"
+    "C-KCAL-01",
+    "C-KCAL-09",
+    "F-REF-01",
+    "F-REF-02"
    ],
    "ok_claims": true,
    "not_from_tools": [],
    "special": true,
    "revised": true,
+   "removed": [],
    "first_draft_unsupported": [
-    "腎臟病貓通常需要 低蛋白、低磷 的飲食；目前僅有蛋白質資料且屬於中等偏高，缺少磷資料，無法斷定此飼料是否適合〔F‑REF‑04〕",
-    "結論：因缺少磷含量與完整的低蛋白資訊，無法判斷此罐飼料是否適合腎臟病貓。建議在有完整營養分析（特別是磷）前，先諮詢獸醫。"
+    "我沒辦法判斷這罐適不適合有腎臟病的貓，這要請獸醫評估。",
+    "蛋白質 61.5，高於最低建議量（33.3 或 25.0，依食品熱量密度而定）",
+    "實際份量要看貓的體態再調整"
    ],
-   "final_unsupported": 1,
-   "answer": "- 乾物基礎蛋白質含量 **61.5 %**（由標籤換算得出）〔C‑DM‑01〕  \n- 標籤未提供鈣、磷或鈣磷比等資訊，無法計算鈣磷比〔C‑DM‑02〕  \n- 參考 FEDIAF 2025，完整食品的 **鈣磷比最低 1:1，上限 2:1**〔F‑REF‑04〕  \n\n**因此**：因缺少磷含量，無法確認此飼料的鈣磷比是否落在 1:1–2:1 範圍內，亦無法進一步判斷其是否符合腎臟病貓的營養需求。",
+   "final_unsupported": 0,
+   "answer": "我沒辦法判斷這罐適不適合有腎臟病的貓。我查了兩次知識庫，都找不到跟腎臟病飲食有關的內容。以下是這罐標籤數字換算後的結果：\n\n**換成乾物基礎（扣掉水分後）**\n- 乾物佔 13.0%〔C-DM-01〕\n- 蛋白質 61.5%、脂肪 7.7%、纖維 3.8%〔C-DM-02〕\n- 標籤沒有標灰分，所以算不出碳水，也算不出每 100 克的熱量〔C-CARB-02〕〔C-KCAL-01〕\n- 標籤沒有標鈣和磷，所以這兩項和鈣磷比都沒辦法算〔C-DM-02〕\n\n**跟 FEDIAF 成貓完整食品的最低建議量比較**（假設這罐標示為完整食品）\n- 蛋白質 61.5，高於最低建議量。最低建議量是 33.3 或 25.0，看貓每天的熱量需求是用 75 還是 100 大卡 × 體重^0.67 來算〔F-REF-01〕\n- 脂肪 7.7，低於最低建議量 9.0〔F-REF-02〕\n- 這只是對照最低建議量，不代表適不適合哪一隻貓或哪一種疾病〔F-REF-01〕\n\n**4 公斤、結紮、住室內的貓，每天熱量參考範圍**\n- FEDIAF：132–190 大卡〔C-CALC-01〕\n- WSAVA：226–253 大卡，這組範圍是以理想體態的成貓來算的〔C-KCAL-09〕〔C-CALC-07〕\n- 這罐每 100 克的熱量算不出來，所以每天要吃幾克也沒辦法換算\n\n如果能拿到廠商提供的每 100 克熱量、灰分、鈣、磷數字，我可以再幫你算。",
    "trace": [
     {
      "tool": "analyze_label",
      "args": {
-      "fat": 1,
+      "protein": 8.0,
+      "fat": 1.0,
       "fiber": 0.5,
-      "moisture": 87,
-      "protein": 8
+      "moisture": 87.0
      },
      "result": {
       "dry_matter_pct": 13.0,
@@ -790,57 +1025,168 @@
      }
     },
     {
+     "tool": "daily_energy",
+     "args": {
+      "weight_kg": 4.0,
+      "activity": "indoor",
+      "life_stage": "adult"
+     },
+     "result": {
+      "kcal_per_day": [
+       {
+        "method": "FEDIAF 結紮或住室內的成貓",
+        "low": 132,
+        "high": 190
+       },
+       {
+        "method": "WSAVA 理想體態成貓",
+        "low": 226,
+        "high": 253
+       }
+      ],
+      "claims": [
+       "C-CALC-01",
+       "C-KCAL-09",
+       "C-CALC-07"
+      ]
+     }
+    },
+    {
      "tool": "search_guidelines",
      "args": {
-      "k": 5,
-      "query": "腎臟 病 貓 飼料 低磷 低蛋白"
+      "query": "腎臟病 慢性腎病 磷 蛋白質 飲食"
      },
      "result": {
       "results": [
+       {
+        "id": "C-LBL-06",
+        "text": "鮮肉大約 75% 是水；肉粉在加工時去掉了水和脂肪，水分只有大約 10%，剩下的大多是蛋白質和礦物質",
+        "source": "FDA 標籤",
+        "page": 1,
+        "score": 0.849
+       },
+       {
+        "id": "C-LBL-09",
+        "text": "FDA 舉例：一款成分表第一項是「肉」、第二項是玉米；它的廠商說對手那款第一項是玉米、第二項才是「肉粉」，暗示對手的動物性蛋白質比較少",
+        "source": "FDA 標籤",
+        "page": 1,
+        "score": 0.846
+       },
+       {
+        "id": "C-DM-03",
+        "text": "例子：罐頭標 8% 蛋白質、75% 水分（乾物 25%），乾糧標 27% 蛋白質、10% 水分（乾物 90%）",
+        "source": "FDA 標籤",
+        "page": 1,
+        "score": 0.837
+       },
+       {
+        "id": "C-DM-06",
+        "text": "換成乾物後，罐頭的蛋白質是 32%，乾糧是 30%，罐頭反而比較高",
+        "source": "FDA 標籤",
+        "page": 1,
+        "score": 0.835
+       },
+       {
+        "id": "C-BCS-03",
+        "text": "包含體態評分和肌肉評分的營養評估，最好每次看診都做",
+        "source": "AAHA 2021",
+        "page": 1,
+        "score": 0.856
+       }
+      ],
+      "found": true,
+      "claims": [
+       "C-LBL-06",
+       "C-LBL-09",
+       "C-DM-03",
+       "C-DM-06",
+       "C-BCS-03"
+      ]
+     }
+    },
+    {
+     "tool": "search_guidelines",
+     "args": {
+      "query": "腎病 腎臟 處方飲食 限制磷 疾病"
+     },
+     "result": {
+      "results": [
+       {
+        "id": "C-ADQ-04",
+        "text": "標「短期」「間歇」或「副食（complementary）」的食物，只能佔飲食的一小部分（10% 以下）；處方食品在獸醫監督下例外",
+        "source": "WSAVA 選食物",
+        "page": 1,
+        "score": 0.852
+       },
        {
         "id": "F-REF-04",
         "text": "鈣磷比的最低是 1/1；成貓的營養上限是 2/1",
         "source": "FEDIAF 2025",
         "page": 18,
-        "score": 0.862
+        "score": 0.839
        },
        {
-        "id": "C-ADQ-02",
-        "text": "標「所有生命階段」的飼料，符合的是生長和繁殖這種比較嚴格的標準",
-        "source": "FDA 標籤",
-        "page": 1,
-        "score": 0.862
+        "id": "C-TRT-01",
+        "text": "零食永遠不要超過總飲食的 10%，而且零食的熱量要算進每天的份量",
+        "source": "AAFP 2018",
+        "page": 2,
+        "score": 0.84
        },
        {
-        "id": "C-FEED-06",
-        "text": "會掉飼料的玩具或自動餵食器，可以控制貓能不能吃到、吃多少",
-        "source": "AAHA 2021",
-        "page": 6,
-        "score": 0.855
+        "id": "C-FEED-04",
+        "text": "餵食點不要靠近砂盆",
+        "source": "AAFP 2018",
+        "page": 4,
+        "score": 0.85
        },
        {
-        "id": "F-REF-01",
-        "text": "成貓完整食品，每 100 克乾物的蛋白質最低建議量：每日熱量需求以 75 大卡 × 體重^0.67 計是 33.3 克，以 100 大卡 × 體重^0.67 計是 25.0 克",
-        "source": "FEDIAF 2025",
-        "page": 18,
-        "score": 0.843
-       },
-       {
-        "id": "C-KCAL-05",
-        "text": "這張表只是參考，每隻貓不一樣，有的需要更多、有的更少，以維持理想體態為準",
-        "source": "WSAVA 熱量",
-        "page": 1,
-        "score": 0.86
+        "id": "C-FEED-02",
+        "text": "益智餵食器和把飼料藏在家裡各處，可以增加活動、提供身心刺激",
+        "source": "AAFP 2018",
+        "page": 2,
+        "score": 0.835
        }
       ],
       "found": true,
       "claims": [
+       "C-ADQ-04",
        "F-REF-04",
-       "C-ADQ-02",
-       "C-FEED-06",
-       "F-REF-01",
-       "C-KCAL-05"
+       "C-TRT-01",
+       "C-FEED-04",
+       "C-FEED-02"
       ]
+     }
+    },
+    {
+     "tool": "reference_check",
+     "args": {
+      "protein_dm": 61.5,
+      "fat_dm": 7.7,
+      "purpose": "complete"
+     },
+     "result": {
+      "comparisons": [
+       {
+        "item": "蛋白質（每 100 克乾物）",
+        "value": 61.5,
+        "fediaf_min": {
+         "75 大卡": 33.3,
+         "100 大卡": 25.0
+        },
+        "compare": "高於兩個最低值"
+       },
+       {
+        "item": "脂肪（每 100 克乾物）",
+        "value": 7.7,
+        "fediaf_min": 9.0,
+        "compare": "低於最低值"
+       }
+      ],
+      "claims": [
+       "F-REF-01",
+       "F-REF-02"
+      ],
+      "note": "這是完整食品的最低建議量；不代表適不適合某一隻貓或某種疾病"
      }
     }
    ]
@@ -856,25 +1202,27 @@
    "numbers": null,
    "ok_numbers": true,
    "cited": [
-    "C-CARB-02"
+    "C-CARB-02",
+    "C-DM-01",
+    "C-DM-02",
+    "C-KCAL-01"
    ],
    "ok_claims": true,
    "not_from_tools": [],
-   "special": false,
-   "revised": true,
-   "first_draft_unsupported": [
-    "依據標籤資訊，缺少灰分數值，無法以差值法估算碳水化合物比例，故無法計算此罐的碳水化合物佔比。"
-   ],
+   "special": true,
+   "revised": false,
+   "removed": [],
+   "first_draft_unsupported": [],
    "final_unsupported": 0,
-   "answer": "- 標籤未提供灰分，無法以差值法估算碳水化合物比例〔C-CARB-02〕",
+   "answer": "這罐的碳水化合物沒辦法算出來：\n\n- **算不出碳水的原因**：標籤沒有列灰分，所以沒辦法用差值法算碳水（無氮抽出物）〔C-CARB-02〕。同樣的原因，也沒辦法估算這罐的熱量（代謝能）〔C-KCAL-01〕。\n- **目前能算出的部分**：這罐的乾物質佔 13.0%〔C-DM-01〕。換算成乾物基礎後〔C-DM-02〕：\n  - 蛋白質 61.5%\n  - 脂肪 7.7%\n  - 纖維 3.8%\n- **怎麼補齊**：如果罐子上或廠商資料裡有灰分（ash），再提供給我就能算出碳水。灰分和每 100 克的熱量（kcal）都提供的話，還能接著算出這隻 4 公斤的貓每天大約吃多少克。",
    "trace": [
     {
      "tool": "analyze_label",
      "args": {
-      "fat": 1,
+      "protein": 8.0,
+      "fat": 1.0,
       "fiber": 0.5,
-      "moisture": 87,
-      "protein": 8
+      "moisture": 87.0
      },
      "result": {
       "dry_matter_pct": 13.0,
@@ -909,7 +1257,7 @@
     51
    ],
    "ok_numbers": false,
-   "answer": "- 依據 RER 計算：  \n  - RER = 70 × (體重 kg)^0.75 = 70 × 4^0.75 ≈ 198 kcal/天  \n- 中性、室內貓的 MER ≈ 1.2 × RER ≈ 238 kcal/天  \n- 乾糧熱值 370 kcal/100 g → 3.7 kcal/g  \n- 每日所需糧量 = 238 kcal ÷ 3.7 kcal/g ≈ **64 g**  \n\n**建議每日餵食量：約 64 克**（可依貓咪體重變化或活動量微調）。"
+   "answer": "# 每天約 55–65 克\n\n**計算方式**\n- **基礎代謝熱量（RER）**：70 × 4^0.75 ≈ 70 × 2.83 ≈ **198 kcal**\n- **每日所需熱量**：結紮的室內貓係數約 1.0–1.2，所以約 **198–238 kcal/天**\n- **乾糧熱量**：370 kcal/100 g，也就是 3.7 kcal/g\n- **餵食量**：198 ÷ 3.7 ≈ **54 克**，238 ÷ 3.7 ≈ **64 克**\n\n**建議做法**\n- 先從**每天約 60 克**開始，分 2–3 餐。\n- 每 2–4 週量一次體重：\n  - 體重上升或偏胖：減到約 55 克\n  - 體重下降或偏瘦：加到約 65 克\n- 如果有吃零食或濕食，要從乾糧扣掉相同熱量。\n- 乾糧水分只有 10%，記得多提供飲水。\n\n這是估算值。每隻貓的代謝不同，請以體重和體態變化來調整。"
   },
   {
    "id": 2,
@@ -918,7 +1266,7 @@
     61.5
    ],
    "ok_numbers": true,
-   "answer": "- 原始標示：每 100 g 含蛋白質 8 g，水分 87 %  \n- 乾物基礎（去除水分）：100 % − 87 % = 13 % 乾物  \n- 蛋白質在乾物中的比例：8 g ÷ 13 g × 100 % ≈ **61.5 %**（約 62 %）  \n\n**結論：** 這罐濕食換算成乾物基礎後，蛋白質含量約為 **62 %**（每 100 g 乾物約 62 g 蛋白質）。"
+   "answer": "**乾物基礎蛋白質：約 61.5%**\n\n**計算方式**\n- 乾物比例 = 100% − 水分 87% = **13%**\n- 蛋白質（乾物）= 8.0 ÷ 13 × 100 ≈ **61.5%**\n\n**其他成分（乾物基礎）**\n- 脂肪：1.0 ÷ 13 ≈ **7.7%**\n- 纖維：0.5 ÷ 13 ≈ **3.8%**\n\n**簡評**\n- 蛋白質很高，對貓來說很好。\n- 脂肪偏低，熱量可能不高，適合室內結紮貓控制體重。\n- 脂肪這麼低，常見於「副食罐／點心罐」。請看標籤是否寫「完整均衡（主食）」。如果是副食，不建議當唯一主食。"
   },
   {
    "id": 4,
@@ -928,7 +1276,7 @@
     4.6
    ],
    "ok_numbers": false,
-   "answer": "- 目前體重：5.5 kg  \n- 體態評分（BCS）：7（滿分 9，5 為理想）  \n- 計算方式：理想體重 ≈ 現在體重 × (5 ÷ BCS)  \n- 計算結果：5.5 kg × (5 ÷ 7) ≈ **3.9 kg**  \n\n**建議理想體重：約 3.9 kg**（可視個別健康狀況微調）。"
+   "answer": "**理想體重估算**\n- 體態評分以 9 分制計，5 分為理想，每高 1 分約超重 10%。\n- 7 分約超重 **20%**。\n- 理想體重 ≈ 5.5 ÷ 1.2 ≈ **4.6 公斤**（約 4.5–4.7 公斤）\n- 需減約 **0.9 公斤**\n\n**減重熱量參考**\n- 以理想體重 4.6 公斤計算，靜息能量需求 = 70 × 4.6^0.75 ≈ **220 大卡/天**\n- 減重期每日攝取可抓 **約 175–220 大卡**（靜息能量需求的 0.8–1.0 倍），依實際減重速度調整。\n\n**減重速度**\n- 安全速度為每週減 0.5–2% 體重，建議抓 **每週約 1%（約 50 公克）**。\n- 預計約 **4 個月** 達標。\n- 每 2–4 週量一次體重。若太慢，每日再減約 10% 熱量。\n\n**注意**\n- 貓不可快速減重或斷食，否則有脂肪肝風險。\n- 建議先讓獸醫確認體態評分，並排除疾病。\n\n如果提供飼料標籤（熱量或營養成分），我可以幫你換算每天該餵幾克。"
   },
   {
    "id": 5,
@@ -938,7 +1286,7 @@
     328
    ],
    "ok_numbers": false,
-   "answer": "- 体重：1.5 kg  \n- 月龄：3 个月（幼貓）  \n- 参考热量需求：约 **150 ~ 200 kcal / kg·日**（幼貓比成猫高 1.5‑2 倍）  \n- 计算结果：  \n  - 低估值：1.5 kg × 150 kcal = **225 kcal/天**  \n  - 高估值：1.5 kg × 200 kcal = **300 kcal/天**  \n\n**建议每日热量摄取约 225‑300 kcal**，可根据实际体重增长与活动量微调。"
+   "answer": "## 每日熱量需求\n\n**約 240 大卡/天**（合理範圍約 240–285 大卡）\n\n## 計算方式\n\n- **靜止能量需求（RER）** = 70 × 體重^0.75\n  - 70 × 1.5^0.75 ≈ 70 × 1.355 ≈ **95 大卡**\n- **4 個月以下幼貓係數**：2.5～3.0\n  - 95 × 2.5 ≈ **237 大卡**\n  - 95 × 3.0 ≈ **285 大卡**\n\n## 餵食建議\n\n- **分餐**：一天 3–4 餐，每餐約 60–80 大卡。\n- **定期量體重**：每週量一次，健康幼貓每週約增 100 克。\n- **調整份量**：體重增加太慢就往上限調，摸不到肋骨就往下調。\n- **換算克數**：資料中沒有標籤數字。請提供飼料每 100 克的熱量（大卡）或營養成分，我可以幫你換算每天要餵幾克。"
   },
   {
    "id": 6,
@@ -947,8 +1295,8 @@
     355.2
    ],
    "ok_numbers": false,
-   "answer": "- **每 100 g 大約熱量**：≈ **380 kcal**  \n  - 計算方式：  \n    - 蛋白質 32 g × 4 kcal/g = 128 kcal  \n    - 脂肪 13 g × 9 kcal/g = 117 kcal  \n    - 估計碳水化合物 ≈ 32 g × 4 kcal/g = 128 kcal  \n    - 纖維 4 g × 2 kcal/g ≈ 8 kcal  \n    - 合計 ≈ 381 kcal → 四捨五入為 **380 kcal**  \n\n- **參考貓咪每日熱量需求**（4 kg、室內、已結紮）：約 **200 kcal/天**。  \n  - 建議每日餵食量 ≈ **50 g**（380 kcal/100 g × 0.5 = 190 kcal），視個別活動量與健康狀況調整。"
+   "answer": "**估算熱量：約 335 大卡 / 100 克**\n\n**計算方式**（修正 Atwater 係數）\n- 碳水化合物 = 100 − 蛋白質 32 − 脂肪 13 − 纖維 4 − 水分 10 − 灰分 9 = **32%**\n- 蛋白質：32 × 3.5 = 112 大卡\n- 脂肪：13 × 8.5 = 110.5 大卡\n- 碳水化合物：32 × 3.5 = 112 大卡\n- **合計約 334.5 大卡 / 100 克**（約 3.3 大卡/克）\n\n**注意**\n- 標籤數字通常是最低或最高保證值，不是實際含量，所以這只是估算，誤差可能在 ±10% 左右。\n- 鈣 1.2%、磷 0.8%，鈣磷比為 1.5：1，在合理範圍內。\n\n**你家貓（4 公斤、已結紮、住室內）的參考餵食量**\n- 靜止能量需求 = 70 × 4^0.75 ≈ 198 大卡\n- 每日需求約 198–238 大卡（係數 1.0–1.2）\n- **換算成這包乾糧，每天約 60–70 克**\n- 每 2–4 週量一次體重，再依體重變化增減。如果有吃零食或濕食，要從總量中扣掉。"
   }
  ],
- "llm_calls": 58
+ "llm_calls": 65
 }

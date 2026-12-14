@@ -8,6 +8,7 @@
 <style>
 :root{--bg:#f9f6f0;--card:#fff;--text:#1d1d1f;--muted:#636368;--primary:#3b6a50;--deep:#2a4c39;--pale:#e7efe9;--gold:#b8860b;--goldpale:#f6ecd2;--border:#e8e4db;--strong:#d4cfc3;color-scheme:light}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;line-height:1.6}
 main{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
 a{color:var(--deep)}
@@ -73,7 +74,7 @@ footer{margin-top:24px;color:var(--muted);font-size:13px}
 
 <section class="card" id="replayBox" hidden>
   <h2>真實執行紀錄（重播）</h2>
-  <p class="muted">這個公開頁面沒有連到模型，播放的是本機實際執行時存下的紀錄：模型原始輸出、每一次工具呼叫、引用核對結果都原樣保留。照片含品牌，不公開。</p>
+  <p class="muted">這個公開頁面沒有連到模型，播放的是評估時實際執行存下的紀錄（Claude Opus 5.5）：每一次工具呼叫、被退回的初稿、逐句引用核對都原樣保留。標籤照片和模型原始輸出含品牌，不公開；標籤以 A～H 代號表示。</p>
   <div class="kpi" id="kpi"></div>
   <div class="grid" style="margin-top:12px"><div class="list" id="replayReads"></div><div class="list" id="replayAsks"></div></div>
 </section>
@@ -91,7 +92,7 @@ footer{margin-top:24px;color:var(--muted);font-size:13px}
 
   <section class="card">
     <h2><span class="step">2</span>貓的資料與問題</h2>
-    <div class="form">
+    <div class="form" id="catForm">
       <label>體重（公斤）<input type="number" id="w" step="0.1" min="0.5" max="15" value="4"></label>
       <label>生活階段<select id="stage"><option value="adult">成貓</option><option value="kitten">幼貓</option></select></label>
       <label>活動量<select id="act"><option value="indoor">結紮或住室內</option><option value="active">沒結紮、會外出</option></select></label>
@@ -100,6 +101,7 @@ footer{margin-top:24px;color:var(--muted);font-size:13px}
       <label>完整食品？<select id="purpose"><option value="complete">主食（完整）</option><option value="complementary">副食／點心</option></select></label>
     </div>
     <div class="chips" id="presets"></div>
+    <p class="muted" id="ctx" hidden></p>
     <textarea id="q" placeholder="例如：這罐一天要餵多少克？蛋白質有沒有達到 FEDIAF 的最低建議？"></textarea>
     <div class="row" style="margin-top:8px"><button id="askBtn">問 Agent</button><span class="muted" id="askInfo"></span></div>
     <div id="answer"></div>
@@ -153,15 +155,20 @@ function citeHTML(text) {
   let h = esc(text).replace(/[‐-―−]/g, "-");
   h = h.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
   h = h.replace(/((?:C|F)-[A-Z]+-\d{2})/g, (m) => `<button class="cite" data-c="${m}">${m}</button>`);
-  const lines = h.split("\n").filter((l) => l.trim());
-  const items = lines.map((l) => l.replace(/^\s*[-•]\s*/, ""));
-  return lines.every((l) => /^\s*[-•]/.test(l)) ? `<ul>${items.map((l) => `<li>${l}</li>`).join("")}</ul>` : lines.map((l) => `<p style="margin:4px 0">${l}</p>`).join("");
+  // 連續的「- 」行合成一個清單，其他行當段落（回答常是「標題＋條列」混排）
+  let out = "", inList = false;
+  for (const l of h.split("\n").filter((x) => x.trim())) {
+    const m = l.match(/^(\s*)[-•]\s*(.*)$/);
+    if (m) { out += (inList ? "" : "<ul>") + `<li${m[1].length >= 2 ? ' style="margin-left:1.2em"' : ""}>${m[2]}</li>`; inList = true; }
+    else { out += (inList ? "</ul>" : "") + `<p style="margin:6px 0">${l}</p>`; inList = false; }
+  }
+  return out + (inList ? "</ul>" : "");
 }
 
 function renderAnswer(r) {
   const tools = (r.trace || []).map((t) => `<div class="tool"><b>${esc(t.tool)}</b>（${esc(JSON.stringify(t.args))}）<pre>${esc(JSON.stringify(t.result, null, 1))}</pre></div>`).join("") || '<p class="muted">沒有呼叫工具</p>';
   const chk = r.check || {};
-  const sents = (chk.sentences || []).map((s) => `<div class="sent">${s.supported ? "✓" : "✗"} ${esc(s.text)} <span class="muted">${esc(s.supported ? "" : s.why || "")}</span></div>`).join("");
+  const sents = (chk.sentences || []).map((s) => `<div class="sent">${s.kind === "meta" ? "○" : s.supported ? "✓" : "✗"} ${esc(s.text)} <span class="muted">${esc(s.kind === "meta" ? "（描述助理自己做了什麼，不需出處）" : s.supported ? "" : s.why || "")}</span></div>`).join("");
   const draft = r.first_draft ? `<details open><summary>初稿被引用核對退回（${r.first_draft.check.unsupported.length} 句沒有出處支持）</summary>
       <div class="answer" style="background:#f4f2ec">${citeHTML(r.first_draft.answer)}</div>
       ${r.first_draft.check.unsupported.map((x) => `<div class="sent">✗ ${esc(x.text)}<br><span class="muted">原因：${esc(x.why || "")}</span></div>`).join("")}</details>` : "";
@@ -227,6 +234,9 @@ function setupReplay(data) {
   $("#replayBox").hidden = false;
   $("#uploadRow").hidden = true;
   $("#askBtn").hidden = true;
+  $("#catForm").hidden = true;
+  $("#presets").hidden = true;
+  $("#q").readOnly = true;
   const s = data.summary || {};
   $("#kpi").innerHTML = (s.kpi || []).map((k) => `<div><span class="muted">${esc(k.label)}</span><b>${esc(k.value)}</b><span class="muted">${esc(k.note || "")}</span></div>`).join("");
   $("#replayReads").innerHTML = "<h2>讀標籤紀錄</h2>" + data.reads.map((r, i) => `<button data-r="${i}">${esc(r.title)}</button>`).join("");
@@ -238,6 +248,9 @@ function setupReplay(data) {
     if (b.dataset.a != null) {
       const a = data.asks[+b.dataset.a];
       $("#q").value = a.question;
+      $("#ctx").hidden = false;
+      const ctx = Object.entries(a.context || {}).map(([k, v]) => k + "：" + v).join("；");
+      $("#ctx").textContent = ctx ? "這題給 Agent 的資料：" + ctx : "這題沒有附標籤或貓的資料。";
       renderAnswer(a);
       $("#answer").scrollIntoView({ behavior: "smooth", block: "start" });
     }

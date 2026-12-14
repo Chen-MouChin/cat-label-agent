@@ -3,14 +3,14 @@
   "items": 8,
   "fields": 64,
   "accuracy": {
-   "vlm": 0.891,
+   "vlm": 0.938,
    "ocr": 0.562,
-   "combined": 0.891
+   "combined": 0.938
   },
-  "wrong_after_combine": 7,
-  "wrong_flagged_for_owner": 7,
+  "wrong_after_combine": 4,
+  "wrong_flagged_for_owner": 4,
   "invented_when_label_has_none": {
-   "vlm": 2,
+   "vlm": 1,
    "ocr": 2
   }
  },
@@ -134,10 +134,10 @@
     {
      "field": "protein",
      "truth": 54.5,
-     "vlm": 50.0,
+     "vlm": null,
      "ocr": null,
-     "value": 50.0,
-     "status": "只有 LLM",
+     "value": null,
+     "status": "都沒讀到",
      "ok_vlm": false,
      "ok_ocr": false,
      "ok_combined": false,
@@ -146,10 +146,10 @@
     {
      "field": "fat",
      "truth": 5.0,
-     "vlm": 50.0,
+     "vlm": null,
      "ocr": null,
-     "value": 50.0,
-     "status": "只有 LLM",
+     "value": null,
+     "status": "都沒讀到",
      "ok_vlm": false,
      "ok_ocr": false,
      "ok_combined": false,
@@ -231,7 +231,7 @@
    "checks": [
     {
      "level": "stop",
-     "text": "蛋白＋脂肪＋纖維＋水分＋灰分＝173.2%，超過 110%，一定有讀錯，請對照包裝"
+     "text": "缺少 粗蛋白、粗脂肪，不能換算，請照包裝補上"
     }
    ]
   },
@@ -266,13 +266,13 @@
     {
      "field": "fiber",
      "truth": null,
-     "vlm": 3.0,
+     "vlm": null,
      "ocr": null,
-     "value": 3.0,
-     "status": "只有 LLM",
-     "ok_vlm": false,
+     "value": null,
+     "status": "都沒讀到",
+     "ok_vlm": true,
      "ok_ocr": true,
-     "ok_combined": false,
+     "ok_combined": true,
      "flagged": true
     },
     {
@@ -290,14 +290,14 @@
     {
      "field": "ash",
      "truth": 8.0,
-     "vlm": null,
+     "vlm": 8.0,
      "ocr": 8.0,
-     "value": null,
-     "status": "LLM 原文裡沒有；只有 OCR（未採用）",
-     "ok_vlm": false,
+     "value": 8.0,
+     "status": "一致",
+     "ok_vlm": true,
      "ok_ocr": true,
-     "ok_combined": false,
-     "flagged": true
+     "ok_combined": true,
+     "flagged": false
     },
     {
      "field": "calcium",
@@ -314,14 +314,14 @@
     {
      "field": "phosphorus",
      "truth": 0.6,
-     "vlm": 0.8,
+     "vlm": 0.6,
      "ocr": 0.6,
-     "value": 0.8,
-     "status": "不一致",
-     "ok_vlm": false,
+     "value": 0.6,
+     "status": "一致",
+     "ok_vlm": true,
      "ok_ocr": true,
-     "ok_combined": false,
-     "flagged": true
+     "ok_combined": true,
+     "flagged": false
     },
     {
      "field": "kcal_per_100g",
@@ -338,8 +338,12 @@
    ],
    "checks": [
     {
+     "level": "warn",
+     "text": "沒有粗纖維或灰分：乾物可以換算，但碳水和代謝能估不出來"
+    },
+    {
      "level": "ok",
-     "text": "加總 51.0%，可以換算（請先逐欄核對）"
+     "text": "加總 56.0%，可以換算（請先逐欄核對）"
     }
    ]
   },
@@ -554,6 +558,10 @@
    ],
    "checks": [
     {
+     "level": "warn",
+     "text": "沒有粗纖維或灰分：乾物可以換算，但碳水和代謝能估不出來"
+    },
+    {
      "level": "ok",
      "text": "加總 96.5%，可以換算（請先逐欄核對）"
     }
@@ -617,7 +625,7 @@
      "vlm": null,
      "ocr": null,
      "value": null,
-     "status": "LLM 原文裡沒有（未採用）",
+     "status": "都沒讀到",
      "ok_vlm": true,
      "ok_ocr": true,
      "ok_combined": true,
@@ -629,7 +637,7 @@
      "vlm": null,
      "ocr": null,
      "value": null,
-     "status": "LLM 原文裡沒有（未採用）",
+     "status": "都沒讀到",
      "ok_vlm": true,
      "ok_ocr": true,
      "ok_combined": true,
@@ -641,7 +649,7 @@
      "vlm": null,
      "ocr": null,
      "value": null,
-     "status": "LLM 原文裡沒有（未採用）",
+     "status": "都沒讀到",
      "ok_vlm": true,
      "ok_ocr": true,
      "ok_combined": true,
@@ -661,6 +669,10 @@
     }
    ],
    "checks": [
+    {
+     "level": "warn",
+     "text": "沒有粗纖維或灰分：乾物可以換算，但碳水和代謝能估不出來"
+    },
     {
      "level": "ok",
      "text": "加總 96.5%，可以換算（請先逐欄核對）"
@@ -770,6 +782,10 @@
    ],
    "checks": [
     {
+     "level": "warn",
+     "text": "沒有粗纖維或灰分：乾物可以換算，但碳水和代謝能估不出來"
+    },
+    {
      "level": "ok",
      "text": "加總 96.5%，可以換算（請先逐欄核對）"
     }
@@ -877,6 +893,10 @@
     }
    ],
    "checks": [
+    {
+     "level": "warn",
+     "text": "沒有粗纖維或灰分：乾物可以換算，但碳水和代謝能估不出來"
+    },
     {
      "level": "ok",
      "text": "加總 96.5%，可以換算（請先逐欄核對）"

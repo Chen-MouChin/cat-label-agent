@@ -61,7 +61,7 @@ def main():
                "invented_when_label_has_none": {"vlm": tot["invented_vlm"], "ocr": tot["invented_ocr"]}}
     (ROOT / "runs").mkdir(exist_ok=True)
     (ROOT / "runs" / f"read_eval_v{VERSION}.json").write_text(json.dumps({"summary": summary, "items": public}, ensure_ascii=False, indent=1), encoding="utf-8")
-    (ROOT / "eval" / "private" / f"read_eval_raw_v{VERSION}.json").write_text(json.dumps(private, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / "eval" / "private" / f"read_eval_raw_v{VERSION}_{read.llm.BACKEND}.json").write_text(json.dumps(private, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 

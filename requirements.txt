@@ -1,0 +1,6 @@
+anthropic>=2.3
+sentence-transformers
+rank_bm25
+rapidocr-onnxruntime
+pillow
+numpy

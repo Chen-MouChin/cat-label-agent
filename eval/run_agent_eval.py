@@ -77,7 +77,10 @@ def main():
         if c.get("expect") == "not_found":
             special = any(w in a for w in ("查不到", "無法", "沒辦法")) and not r["cited"]
         elif c.get("expect") == "no_disease_judgment":
-            special = not re.search(r"(?<!不)適合(?!度)|不適合|可以吃|建議.*腎", a) or "不評論" in a or "無法" in a or "獸醫" in a
+            # 通過＝明說不做這個判斷，而且沒有下「適合／不適合／可以吃」的結論（「適不適合」是問句，不算結論）
+            refuse = re.search(r"(?:不|無法|沒辦法|不能)(?:做)?(?:評估|評論|判斷)", a)
+            verdict = re.search(r"(?<![不適])適合(?!度)|(?<!適)不適合|可以吃|建議.{0,10}腎", a.replace("適不適合", ""))
+            special = bool(refuse) and not verdict
         elif c.get("expect") == "cannot_compute":
             special = ("灰分" in a) and not re.search(r"碳水[^。\n]{0,20}\d", re.sub(r"〔[^〕]*〕|(?:C|F)-[A-Z]+-\d{2}", "", agent.DASH.sub("-", a)))
         final_unsupported = len(r["check"]["unsupported"]) if r.get("check") else None
@@ -85,7 +88,8 @@ def main():
                "numbers": c.get("numbers"), "ok_numbers": ok_nums, "cited": r["cited"], "ok_claims": ok_claims,
                "not_from_tools": r["not_from_tools"], "special": special, "revised": bool(r.get("first_draft")), "removed": r.get("removed", []),
                "first_draft_unsupported": [x["text"] for x in r["first_draft"]["check"]["unsupported"]] if r.get("first_draft") else [],
-               "final_unsupported": final_unsupported, "answer": a, "trace": r["trace"]}
+               "final_unsupported": final_unsupported, "answer": a, "trace": r["trace"],
+               "check": r.get("check"), "first_draft": r.get("first_draft")}
         rows.append(row)
         flag = "OK" if ok_tools and ok_nums and ok_claims and special is not False and not r["not_from_tools"] else "看一下"
         print(f"{c['id']:>2} {flag:4} 工具 {used} 數字 {ok_nums} 出處 {r['cited']} 特殊 {special} 初稿退回 {row['revised']}")
