@@ -1,4 +1,4 @@
-"""把評估的真實執行紀錄整理成網頁重播用的 site/replays.json，並把介面與出處複製到 site/。
+"""把評估的真實執行紀錄整理成網頁重播用的 docs/replays.json，並把介面與出處複製到 docs/。
 
 來源：runs/read_eval_v3.json（讀標籤，Claude）、runs/agent_eval.json（Agent 12 題，Claude）、
 runs/groq/read_eval_v3.json（對照）。不放照片、不放模型原始輸出（可能有品牌），標籤只用 A～H 代號。
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
+SITE = ROOT / "docs"
 ZH = {"protein": "粗蛋白", "fat": "粗脂肪", "fiber": "粗纖維", "moisture": "水分", "ash": "灰分",
       "calcium": "鈣", "phosphorus": "磷", "kcal_per_100g": "每 100 克熱量"}
 FORM = {"dry": "乾糧", "wet": "罐頭／主食罐", "freeze_dried": "凍乾"}

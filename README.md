@@ -46,7 +46,7 @@ set ANTHROPIC_API_KEY=...        # 或先 ant auth login
 ```
 
 - 評估：`python eval/run_read_eval.py 3`、`python eval/run_agent_eval.py`。實拍照片不公開，讀標籤評估需要 `eval/private/photos.json`。
-- 重播網頁：`python scripts/build_replays.py` 產生 `site/`。
+- 重播網頁：`python scripts/build_replays.py` 產生 `docs/`（GitHub Pages 從 main 的 /docs）。
 - 換後端：環境變數 `LLM_BACKEND=groq`（需 `GROQ_KEY_FILE`）或 `ollama`。
 
 ## 限制

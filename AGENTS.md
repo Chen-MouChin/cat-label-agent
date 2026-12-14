@@ -28,5 +28,5 @@
 | `agent/rag.py` | e5-large 向量檢索＋BM25，用 RRF 合併 |
 | `agent/agent.py` | 工具迴圈、引用核對、退回改寫、刪除不支持的句子 |
 | `server.py`、`ui/` | 本機示範介面（即時模式） |
-| `site/` | GitHub Pages：重播真實執行紀錄 |
+| `docs/` | GitHub Pages：重播真實執行紀錄 |
 | `eval/` | 兩個評估與標準答案 |

@@ -249,7 +249,8 @@ function setupReplay(data) {
       const a = data.asks[+b.dataset.a];
       $("#q").value = a.question;
       $("#ctx").hidden = false;
-      $("#ctx").textContent = "這題用的資料：" + JSON.stringify(a.context || {}, null, 0).replace(/[{}"]/g, "").replace(/,/g, "，");
+      const ctx = Object.entries(a.context || {}).map(([k, v]) => k + "：" + v).join("；");
+      $("#ctx").textContent = ctx ? "這題給 Agent 的資料：" + ctx : "這題沒有附標籤或貓的資料。";
       renderAnswer(a);
       $("#answer").scrollIntoView({ behavior: "smooth", block: "start" });
     }

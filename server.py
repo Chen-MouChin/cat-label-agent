@@ -25,7 +25,7 @@ MAX_BODY = 12 * 1024 * 1024
 PORT = int(os.environ.get("PORT", "8790"))
 HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 STATIC = {"/": ("ui/index.html", "text/html; charset=utf-8"), "/claims.json": ("data/claims.json", "application/json"),
-          "/replays.json": ("site/replays.json", "application/json")}
+          "/replays.json": ("docs/replays.json", "application/json")}
 
 
 def save(kind, payload):
